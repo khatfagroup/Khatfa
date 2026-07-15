@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="I8ZIP4OmLufSBV2k0KsDi1zi67VjTl4aW1f5dsz3Bug" />
+    <title>KHATFA | خطفة - The Houses of Heritage</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- DYNAMIC THEME SYSTEM --- */
+        :root { --hdr-bg: #0A2126; --hdr-text: #FFFFFF; --hdr-border: #C5A059; --bg: #F7F5F0; --text: #2C2C2C; --accent: #C5A059; --card-bg: #FFFFFF; --error-color: #cc0000; }
+        body.theme-wear { --hdr-bg: #FFFDF9; --hdr-text: #1A1A1A; --hdr-border: #1A1A1A; --bg: #FFFDF9; --text: #111111; --accent: #8C7A6B; --card-bg: #F5F2EB; }
+        body.theme-furniture { --hdr-bg: #3E2723; --hdr-text: #F4EFE6; --hdr-border: #D84315; --bg: #F4EFE6; --text: #271E1A; --accent: #D84315; --card-bg: #FFFFFF; }
+        body.theme-accessories { --hdr-bg: #050505; --hdr-text: #D4AF37; --hdr-border: #222222; --bg: #121212; --text: #E0E0E0; --accent: #D4AF37; --card-bg: #1A1A1A; }
+
+        /* --- GLOBAL RESET & RTL --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Lato', sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; transition: background-color 0.5s ease, color 0.5s ease; }
+        html[dir="rtl"] body { font-family: 'Cairo', sans-serif; }
+        html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 { font-family: 'Cairo', sans-serif; font-weight: 700; }
+        html[dir="ltr"] h1, html[dir="ltr"] h2, html[dir="ltr"] h3, html[dir="ltr"] .logo { font-family: 'Playfair Display', serif; }
+        a { text-decoration: none; color: inherit; display: inline-block; transition: transform 0.2s, color 0.2s; cursor: pointer; }
+        a:active { transform: scale(0.95); }
+
+        /* --- SPA VIEW CONTROLLER --- */
+        .page-view { display: none; animation: fadeIn 0.6s ease; }
+        .page-view.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- NAVIGATION --- */
+        header { background-color: var(--hdr-bg); color: var(--hdr-text); padding: 1.5rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 2px solid var(--hdr-border); transition: all 0.5s ease; }
+        .logo { font-size: 2rem; font-weight: 700; letter-spacing: 2px; color: var(--accent); cursor: pointer; display: flex; align-items: center; gap: 8px; white-space: nowrap;}
+        .logo span.arabic-logo { color: var(--hdr-text); font-family: 'Aref Ruqaa', serif; font-weight: 400; font-size: 2.2rem; letter-spacing: 0; line-height: 1; padding-top: 5px; }
+        .nav-icons { display: flex; gap: 1.2rem; font-size: 1.2rem; align-items: center; }
+        .nav-icons i, .nav-icons button { cursor: pointer; transition: color 0.3s ease; background: none; border: none; color: inherit; font-size: inherit; }
+        .nav-icons i:hover, .nav-icons button:hover { color: var(--accent); }
+        .return-portal-btn { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; border: 1px solid var(--hdr-border); padding: 5px 15px; border-radius: 20px; transition: all 0.3s; display: none; }
+        .return-portal-btn:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+        .user-profile-btn { display: flex; align-items: center; gap: 8px; cursor: pointer; transition: transform 0.2s, color 0.3s; background: none; border: none; color: inherit; font-size: inherit;}
+        .user-profile-btn:active { transform: scale(0.9); }
+        .user-profile-btn:hover { color: var(--accent); }
+        .user-greeting { font-size: 0.9rem; font-weight: bold; display: none; }
+        .cart-icon-container { position: relative; cursor: pointer; display: inline-block; transition: transform 0.2s; background: none; border: none; color: inherit; font-size: inherit;}
+        .cart-icon-container:active { transform: scale(0.9); }
+        .cart-badge { position: absolute; top: -8px; right: -10px; background-color: var(--accent); color: #111; font-size: 0.7rem; font-weight: bold; width: 18px; height: 18px; border-radius: 50%; display: flex; justify-content: center; align-items: center; }
+        @keyframes cartBounce { 0% { transform: scale(1); } 40% { transform: scale(1.3) translateY(-4px); } 70% { transform: scale(0.9) translateY(2px); } 100% { transform: scale(1); } }
+        .animate-bounce { animation: cartBounce 0.5s ease-in-out; }
+
+        /* --- BUTTONS & MODALS --- */
+        .btn { padding: 12px 30px; background-color: var(--accent); color: #fff; text-transform: uppercase; font-weight: 700; letter-spacing: 1px; border: 2px solid var(--accent); transition: all 0.2s ease; cursor: pointer; display: inline-block; text-align: center;}
+        .btn:hover { background-color: transparent; color: var(--accent); }
+        .btn:active { transform: scale(0.94); }
+        .btn-outline { padding: 10px 20px; background: transparent; border: 1px solid var(--accent); color: var(--text); cursor: pointer; transition: all 0.2s ease; width: 100%; font-weight: bold; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; }
+        .btn-outline:hover { background: var(--accent); color: #fff; }
+        button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        .auth-overlay, .checkout-overlay, .search-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1001; display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: all 0.3s ease; backdrop-filter: blur(5px); }
+        .checkout-overlay { background: var(--bg); display: block; overflow-y: auto; z-index: 2000; align-items: flex-start; }
+        .auth-overlay.active, .checkout-overlay.active, .search-modal-overlay.active { opacity: 1; visibility: visible; }
+        .auth-box { background: var(--bg); padding: 3rem; width: 90%; max-width: 450px; position: relative; text-align: center; border: 1px solid var(--hdr-border); display: none; animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .auth-box.active { display: block; }
+        .search-box { display: block; max-width: 600px; padding: 3rem 2rem; }
+        @keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .auth-box h2 { color: var(--text); font-size: 2rem; margin-bottom: 1rem; }
+        .auth-warning, .error-note { color: var(--error-color); font-size: 0.85rem; font-weight: bold; margin-bottom: 15px; padding: 10px; background: rgba(204, 0, 0, 0.1); border-left: 3px solid var(--error-color); display: none; text-align: left; }
+        html[dir="rtl"] .auth-warning, html[dir="rtl"] .error-note { text-align: right; border-left: none; border-right: 3px solid var(--error-color); }
+        .close-auth { position: absolute; top: 15px; right: 20px; background: none; border: none; font-size: 1.5rem; color: var(--text); cursor: pointer; transition: color 0.3s; }
+        html[dir="rtl"] .close-auth { right: auto; left: 20px; }
+        .close-auth:hover { color: var(--accent); }
+        .auth-input { width: 100%; padding: 12px 15px; margin-bottom: 15px; border: 1px solid var(--hdr-border); background: var(--card-bg); color: var(--text); font-family: inherit; font-size: 1rem; outline: none; transition: border-color 0.3s; }
+        .auth-input:focus { border-color: var(--accent); }
+        .auth-input.invalid { border-color: var(--error-color); }
+        .input-row { display: flex; gap: 15px; }
+        .auth-switch { font-size: 0.9rem; color: var(--text); opacity: 0.8;}
+        .auth-switch a { color: var(--accent); font-weight: bold; text-decoration: underline; margin-left: 5px; cursor: pointer; }
+
+        /* --- SMART SEARCH --- */
+        .category-selector { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; justify-content: center;}
+        .cat-btn { flex: 1; min-width: 100px; padding: 10px; border: 1px solid var(--hdr-border); background: transparent; color: var(--text); cursor: pointer; font-family: inherit; font-weight: bold; text-transform: uppercase; font-size: 0.8rem; transition: all 0.3s ease; }
+        .cat-btn.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .cat-btn:hover { background: var(--accent); color: #fff; }
+        .search-page-layout { display: flex; max-width: 1400px; margin: 4rem auto; padding: 0 5%; gap: 3rem; align-items: flex-start;}
+        .filters-sidebar { width: 250px; background: var(--card-bg); border: 1px solid var(--hdr-border); padding: 2rem; position: sticky; top: 100px; }
+        .filters-sidebar h3 { font-size: 1.5rem; color: var(--text); margin-bottom: 1.5rem; border-bottom: 2px solid var(--accent); padding-bottom: 10px; }
+        .filter-group { margin-bottom: 1.5rem; display: none; } 
+        .filter-group.active { display: block; animation: fadeIn 0.4s ease; }
+        .filter-group h4 { font-family: inherit; font-size: 1rem; margin-bottom: 10px; color: var(--text); opacity: 0.9; text-transform: uppercase; letter-spacing: 1px;}
+        .filter-option { display: block; margin-bottom: 8px; font-size: 0.95rem; cursor: pointer; color: var(--text); opacity: 0.8; transition: opacity 0.2s;}
+        .filter-option:hover { opacity: 1; color: var(--accent); }
+        .search-results-area { flex: 1; }
+        .search-results-header { margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--hdr-border); padding-bottom: 10px;}
+
+        /* --- CHECKOUT --- */
+        .checkout-header { background-color: var(--hdr-bg); color: var(--hdr-text); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--hdr-border); width: 100%; position: sticky; top:0; z-index: 10;}
+        .close-checkout { background: none; border: none; color: var(--hdr-text); font-size: 1.2rem; cursor: pointer; }
+        .close-checkout:hover { color: var(--accent); }
+        .checkout-container { display: grid; grid-template-columns: 3fr 2fr; gap: 2rem; max-width: 1200px; margin: 2rem auto; padding: 0 5%; width: 100%;}
+        .checkout-section { background: var(--card-bg); padding: 2rem; border: 1px solid var(--hdr-border); border-radius: 5px; text-align: left; }
+        html[dir="rtl"] .checkout-section { text-align: right; }
+        .checkout-section h3 { font-family: inherit; color: var(--text); font-size: 1.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--accent); padding-bottom: 10px; }
+        .checkout-form-group { margin-bottom: 1rem; }
+        .checkout-form-group label { display: block; font-size: 0.9rem; font-weight: bold; margin-bottom: 5px; color: var(--text); opacity: 0.8;}
+        .checkout-form-group input, .checkout-form-group select { width: 100%; padding: 10px; border: 1px solid var(--hdr-border); background: var(--bg); color: var(--text); font-family: inherit; outline: none; transition: border-color 0.3s;}
+        .checkout-form-group input.invalid, .checkout-form-group select.invalid { border-color: var(--error-color); }
+        .order-summary-items { max-height: 300px; overflow-y: auto; margin-bottom: 1rem; }
+        .summary-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.9rem; border-bottom: 1px solid var(--hdr-border); padding-bottom: 10px; }
+        .summary-item-title { font-weight: bold; color: var(--text); display: flex; flex-direction: column;}
+        .summary-item-variant { font-size: 0.75rem; color: var(--accent); font-weight: normal; margin-top: 2px; }
+        .summary-item-price { color: var(--accent); direction: ltr; display: inline-block;}
+        .price-breakdown { border-top: 2px solid var(--hdr-border); padding-top: 1rem; margin-top: 1rem; }
+        .price-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 1rem; color: var(--text);}
+        .price-row.total { font-size: 1.3rem; font-weight: bold; color: var(--accent); border-top: 2px dashed var(--hdr-border); padding-top: 10px; margin-top: 10px; }
+        .payment-options { display: flex; flex-direction: column; gap: 15px; margin-top: 1rem; }
+        .payment-option { display: flex; align-items: center; gap: 12px; cursor: pointer; padding: 15px; border: 1px solid var(--hdr-border); border-radius: 5px; background: var(--bg); color: var(--text);}
+        .credit-card-details { display: none; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px dashed var(--hdr-border); animation: fadeIn 0.4s ease;}
+        .credit-card-details.active { display: block; }
+        .checkout-btn { width: 100%; border: none; padding: 18px 20px; font-size: 1.15rem; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; background: linear-gradient(135deg, var(--accent), #d1b477); color: #111; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; animation: pulseCheckout 2.5s infinite; }
+        .checkout-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(197, 160, 89, 0.6); color: #000; }
+        @keyframes pulseCheckout { 0% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.5); } 70% { box-shadow: 0 0 0 15px rgba(197, 160, 89, 0); } 100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); } }
+
+        /* --- CART DRAWER --- */
+        .cart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 999; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+        .cart-overlay.active { opacity: 1; visibility: visible; }
+        .cart-drawer { position: fixed; top: 0; right: -400px; width: 400px; height: 100vh; background-color: var(--bg); z-index: 1000; box-shadow: -5px 0 15px rgba(0,0,0,0.3); transition: right 0.4s cubic-bezier(0.77, 0, 0.175, 1); display: flex; flex-direction: column; border-left: 2px solid var(--hdr-border);}
+        html[dir="rtl"] .cart-drawer { right: auto; left: -400px; border-left: none; border-right: 2px solid var(--hdr-border); transition: left 0.4s cubic-bezier(0.77, 0, 0.175, 1); }
+        .cart-drawer.active { right: 0; }
+        html[dir="rtl"] .cart-drawer.active { left: 0; right: auto; }
+        .cart-header { padding: 20px; background-color: var(--hdr-bg); color: var(--hdr-text); display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--hdr-border);}
+        .close-cart { background: none; border: none; color: var(--hdr-text); font-size: 1.5rem; cursor: pointer; transition: color 0.3s, transform 0.2s; }
+        .close-cart:hover { color: var(--accent); }
+        .cart-items { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 15px; }
+        .cart-item { display: flex; align-items: center; gap: 15px; background: var(--card-bg); padding: 10px; border: 1px solid var(--hdr-border); border-radius: 5px; position: relative; animation: slideIn 0.3s ease forwards; text-align: left;}
+        html[dir="rtl"] .cart-item { text-align: right; }
+        .cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 4px; }
+        .cart-item-details { flex: 1; }
+        .cart-item-title { font-size: 0.9rem; font-weight: bold; color: var(--text); margin-bottom: 2px; }
+        .cart-item-variant { font-size: 0.75rem; color: var(--text); opacity: 0.7; margin-bottom: 5px;}
+        .cart-item-price { color: var(--accent); font-size: 0.85rem; font-weight: bold; direction: ltr; display: inline-block;}
+        .remove-item { position: absolute; top: 10px; right: 10px; background: none; border: none; color: #cc0000; cursor: pointer; font-size: 1rem; transition: transform 0.2s; }
+        html[dir="rtl"] .remove-item { right: auto; left: 10px; }
+        .empty-cart-msg { text-align: center; color: var(--text); opacity: 0.6; margin-top: 50px; font-style: italic; }
+        .cart-footer { padding: 25px 20px; background-color: var(--card-bg); border-top: 2px solid var(--accent); text-align: center; box-shadow: 0 -10px 20px rgba(0,0,0,0.06); }
+        .cart-total-wrap { display: flex; justify-content: space-between; font-size: 1.3rem; font-weight: bold; color: var(--text); margin-bottom: 20px; }
+
+        /* --- PRODUCT DETAIL PAGE --- */
+        .pdp-container { display: flex; flex-wrap: wrap; gap: 4rem; max-width: 1200px; margin: 4rem auto; padding: 0 5%; }
+        .pdp-image-col { flex: 1; min-width: 300px; display: flex; justify-content: center; align-items: flex-start; }
+        .pdp-image-col img { width: 100%; max-height: 600px; object-fit: contain; border: 1px solid var(--hdr-border); background: var(--card-bg); padding: 1rem; box-shadow: 0 15px 40px rgba(0,0,0,0.08); border-radius: 4px;}
+        .pdp-info-col { flex: 1; min-width: 300px; display: flex; flex-direction: column; justify-content: center; }
+        .pdp-brand-tag { font-size: 0.9rem; text-transform: uppercase; color: var(--accent); letter-spacing: 2px; font-weight: bold; margin-bottom: 10px; }
+        .pdp-title { font-size: 3rem; color: var(--text); margin-bottom: 1rem; line-height: 1.1; }
+        .pdp-price { font-size: 2.2rem; color: var(--text); font-weight: bold; margin-bottom: 2rem; font-family: inherit; border-bottom: 1px solid var(--hdr-border); padding-bottom: 1rem; direction: ltr; display: inline-block;}
+        .pdp-desc { font-size: 1.1rem; color: var(--text); opacity: 0.85; margin-bottom: 1.5rem; line-height: 1.8; }
+        .pdp-variant-selector { margin-bottom: 2rem; }
+        .pdp-variant-selector label { display: block; font-weight: bold; margin-bottom: 8px; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text);}
+        .pdp-variant-selector select { width: 100%; padding: 12px; border: 1px solid var(--hdr-border); background: var(--card-bg); color: var(--text); font-family: inherit; font-size: 1rem; outline: none;}
+        .pdp-features { list-style: none; margin-bottom: 3rem; padding-left: 5px; }
+        html[dir="rtl"] .pdp-features { padding-left: 0; padding-right: 5px; }
+        .pdp-features li { margin-bottom: 0.8rem; display: flex; align-items: flex-start; gap: 10px; opacity: 0.9; font-size: 1.05rem;}
+        .pdp-features li i { color: var(--accent); margin-top: 5px; font-size: 0.8rem;}
+        .related-section { max-width: 1200px; margin: 5rem auto 2rem; padding: 0 5%; }
+        .related-section h3 { font-size: 2rem; color: var(--text); border-bottom: 2px solid var(--accent); padding-bottom: 10px; margin-bottom: 2rem; font-family: inherit;}
+
+        /* --- BANNERS & SLIDESHOWS --- */
+        .portal-slideshow-section { position: relative; height: 65vh; width: 100%; cursor: pointer; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; }
+        .slideshow-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; background: #000; }
+        .slideshow-bg img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.5s ease-in-out, transform 6s ease-in-out; transform: scale(1.05); filter: brightness(0.6); }
+        .slideshow-bg img.active { opacity: 1; transform: scale(1); }
+        .slideshow-overlay { position: relative; z-index: 2; color: #fff; padding: 3rem 5rem; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.2); transition: transform 0.4s ease, background 0.4s ease; backdrop-filter: blur(2px); }
+        .portal-slideshow-section:hover .slideshow-overlay { transform: scale(1.05); background: rgba(0,0,0,0.6); border-color: var(--accent); }
+        .slideshow-overlay h2 { font-size: 3.5rem; letter-spacing: 4px; margin-bottom: 1.5rem; }
+        .btn-white-outline { padding: 12px 30px; border: 2px solid #fff; color: #fff; text-transform: uppercase; font-weight: bold; letter-spacing: 2px; transition: all 0.3s ease; }
+        .portal-slideshow-section:hover .btn-white-outline { background: var(--accent); border-color: var(--accent); }
+        .portal-hero { height: 70vh; background: linear-gradient(rgba(10, 33, 38, 0.4), rgba(10, 33, 38, 0.8)), url('https://images.unsplash.com/photo-1596525147817-2936a2a0ab13?auto=format&fit=crop&q=80&w=1920') center/cover; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: #fff; padding: 0 20px; }
+        .slogan-container { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 2rem 4rem; border-radius: 2px; border: 1px solid rgba(197, 160, 89, 0.3); box-shadow: 0 10px 30px rgba(0,0,0,0.3); margin-bottom: 1.5rem; }
+        .portal-hero h1 { font-size: 3.8rem; margin-bottom: 0; color: #FFFFFF; line-height: 1.2; letter-spacing: 1px; }
+        .portal-hero h1 span.highlight { color: var(--accent); font-style: italic; font-weight: 700; }
+        .portal-hero p { font-size: 1.1rem; text-transform: uppercase; letter-spacing: 3px; opacity: 0.9; font-weight: 300; margin-top: 1rem; }
+
+        /* --- PRODUCTS GRID --- */
+        .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; padding: 4rem 0; width: 100%;}
+        .product-card { background: var(--card-bg); padding: 1.5rem; text-align: center; border: 1px solid var(--hdr-border); transition: box-shadow 0.4s ease, transform 0.4s ease; display: flex; flex-direction: column; justify-content: space-between; }
+        .product-card:hover { box-shadow: 0 15px 30px rgba(0,0,0,0.1); transform: translateY(-5px); }
+        .product-image-container { height: 350px; width: 100%; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; position: relative;}
+        .product-image-container img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.5s ease; }
+        .product-image-container:hover img { transform: scale(1.08); }
+        .product-title { font-size: 1.2rem; margin-bottom: 0.5rem; font-family: inherit; color: var(--text); }
+        .product-price { color: var(--accent); font-weight: 700; font-size: 1.1rem; margin-bottom: 1.5rem; direction: ltr; display: inline-block;}
+        .products-container-full { padding: 4rem 10%; } 
+
+        /* --- FOLLOW UP PAGE --- */
+        .followup-card { background: var(--card-bg); padding: 4rem 2rem; max-width: 800px; margin: 4rem auto; text-align: center; border: 1px solid var(--hdr-border); border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+        .success-icon { font-size: 5rem; color: #22c55e; margin-bottom: 2rem; }
+        .followup-title { font-size: 2.5rem; margin-bottom: 1rem; }
+        .followup-msg { font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.8; }
+        .order-info-box { background: var(--bg); padding: 1.5rem; border-radius: 5px; display: inline-block; margin-bottom: 3rem; border: 1px dashed var(--accent); }
+        .join-family-section { margin-top: 5rem; padding: 4rem 5%; background: var(--hdr-bg); color: #fff; text-align: center; }
+        .join-family-title { font-size: 2.5rem; margin-bottom: 1.5rem; color: var(--accent); font-family: inherit; font-weight: bold;}
+        .join-family-text { font-size: 1.1rem; margin-bottom: 2.5rem; max-width: 700px; margin-left: auto; margin-right: auto; opacity: 0.9; }
+        .tg-links-container { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .tg-btn { padding: 15px 30px; border-radius: 50px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; transition: all 0.3s; }
+        .tg-eg { background: #0088cc; color: #fff; }
+        .tg-turk { background: #C5A059; color: #111; }
+        .tg-btn:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+        /* --- FOOTER --- */
+        .footer-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 1.5rem; font-size: 0.9rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
+        .footer-links a { color: var(--text); opacity: 0.7; transition: all 0.3s; }
+        .footer-links a:hover { opacity: 1; color: var(--accent); }
+
+        @media (max-width: 900px) {
+            .search-page-layout { flex-direction: column; }
+            .filters-sidebar { width: 100%; position: static; display: flex; gap: 20px; overflow-x: auto;}
+            .filters-sidebar h3 { display: none; }
+            .filter-group { flex: 1; min-width: 150px; }
+        }
+        @media (max-width: 768px) {
+            header { padding: 1rem 5%; }
+            .logo { font-size: 1.2rem; gap: 5px; }
+            .logo span.arabic-logo { font-size: 1.4rem; margin-top: 3px; }
+            #headerCurrencyTxt { display: none; }
+            #openSettingsBtn { padding: 5px !important; border: none !important; margin-right: 0 !important; }
+            .nav-icons { gap: 1rem; font-size: 1.1rem; }
+            .checkout-container, .pdp-container { grid-template-columns: 1fr; }
+            .cart-drawer { width: 100%; right: -100%; }
+            html[dir="rtl"] .cart-drawer { left: -100%; right: auto;}
+            .pdp-title { font-size: 2.5rem; }
+            .slideshow-overlay h2 { font-size: 2rem; }
+            .slideshow-overlay { padding: 2rem; }
+            .portal-hero h1 { font-size: 2.5rem; }
+            .slogan-container { padding: 1.5rem 2rem; }
+        }
+    </style>
+</head>
+<body class="theme-portal">
+
+    <header>
+        <div class="logo nav-sound-trigger" onclick="switchPage('page-portal', 'theme-portal')" role="button" tabindex="0">KHATFA <span class="arabic-logo">| خطفة</span></div>
+        <div class="nav-icons">
+            <button id="backBtn" class="return-portal-btn nav-sound-trigger" onclick="goBackToCategory()" aria-label="Go Back"><i class="fas fa-arrow-left" id="backIcon"></i> <span data-i18n="goBack">Go Back</span></button>
+            <button class="user-profile-btn nav-sound-trigger" id="openSettingsBtn" onclick="switchPage('page-settings', 'theme-portal')" style="margin-right: 5px; padding: 5px 10px; border-radius: 20px; border: 1px solid var(--hdr-border);" aria-label="Settings">
+                <i class="fas fa-globe"></i> <span id="headerCurrencyTxt" style="font-size:0.85rem; font-weight:bold; margin-left:5px; font-family: 'Lato', sans-serif;">EN | EGP</span>
+            </button>
+            <button class="user-profile-btn" id="openSearchModalBtn" style="margin-right: 5px;" aria-label="Search Store"><i class="fas fa-search"></i></button>
+            <button class="user-profile-btn" id="userProfileBtn" aria-label="User Profile"><i class="far fa-user"></i> <span class="user-greeting" id="userGreetingText"></span></button>
+            <button class="cart-icon-container" id="openCartBtn" aria-label="Open Cart"><i class="fas fa-shopping-bag"></i> <span class="cart-badge" id="cartBadge">0</span></button>
+        </div>
+    </header>
+
+    <div class="search-modal-overlay" id="searchModalOverlay">
+        <div class="auth-box search-box" id="searchBox">
+            <button class="close-auth" id="closeSearchBtn" aria-label="Close Search"><i class="fas fa-times"></i></button>
+            <h2 data-i18n="searchTitle">Search Khatfa</h2>
+            <p style="margin-bottom: 20px; opacity: 0.8;" data-i18n="searchDesc">Select a category to find exactly what you need.</p>
+            <div class="category-selector">
+                <button class="cat-btn selected" data-search-cat="all" data-i18n="catAll">All Products</button>
+                <button class="cat-btn" data-search-cat="wear" data-i18n="catWear">Wear</button>
+                <button class="cat-btn" data-search-cat="furniture" data-i18n="catFurniture">Furniture</button>
+                <button class="cat-btn" data-search-cat="accessories" data-i18n="catAcc">Accessories</button>
+            </div>
+            <input type="text" id="masterSearchInput" placeholder="E.g. Table, Linen, Gold..." class="auth-input" style="font-size: 1.2rem; padding: 15px;">
+            <button class="btn btn-full" id="executeSearchBtn" style="font-size: 1.1rem; width: 100%;"><i class="fas fa-search" style="margin-right: 8px;"></i> <span data-i18n="showResults">Show Results</span></button>
+        </div>
+    </div>
+
+    <div class="auth-overlay" id="authOverlay">
+        <div class="auth-box" id="signInBox">
+            <button class="close-auth" id="closeSignInBtn" aria-label="Close Sign In"><i class="fas fa-times"></i></button>
+            <h2 data-i18n="signInTitle">Sign In</h2>
+            <div class="auth-warning" id="authWarningMsg"><i class="fas fa-exclamation-circle" style="margin-right: 5px;"></i> <span data-i18n="loginRequired">Oops, you need to log in to checkout properly.</span></div>
+            <div class="error-note" id="loginErrorMsg"><i class="fas fa-times-circle" style="margin-right: 5px;"></i> <span id="loginErrorText" data-i18n="emailNotFound">We do not recognize this email or password.</span></div>
+            <input type="email" id="loginEmail" placeholder="Email Address" class="auth-input">
+            <input type="password" id="loginPassword" placeholder="Password" class="auth-input">
+            <button class="btn btn-full" id="signInBtn" style="width: 100%;" data-i18n="continue">Continue</button>
+            <p class="auth-switch"><span data-i18n="noAccount">You don't have an email?</span> <a id="switchToSignUp" data-i18n="signUpFree">Sign up its for free!</a></p>
+        </div>
+        <div class="auth-box" id="signUpBox">
+            <button class="close-auth" id="closeSignUpBtn" aria-label="Close Sign Up"><i class="fas fa-times"></i></button>
+            <h2 data-i18n="createAccTitle">Create Account</h2>
+            <div class="error-note" id="signUpErrorMsg"><i class="fas fa-times-circle" style="margin-right: 5px;"></i> <span id="signUpErrorText">Please fill in all fields correctly.</span></div>
+            <div class="input-row"><input type="text" placeholder="First Name" id="regFirstName" class="auth-input"><input type="text" placeholder="Last Name" id="regLastName" class="auth-input"></div>
+            <input type="email" placeholder="Email Address" id="regEmail" class="auth-input">
+            <input type="password" placeholder="Password (Min 6 chars)" id="regPassword" class="auth-input">
+            <button class="btn btn-full" id="joinFamilyBtn" style="width: 100%;" data-i18n="joinFamily">Join our family</button>
+        </div>
+    </div>
+
+    <div class="checkout-overlay" id="checkoutOverlay">
+        <div class="checkout-header">
+            <div class="logo" style="font-size: 1.5rem;">KHATFA <span class="arabic-logo">| خطفة</span></div>
+            <button class="close-checkout" id="closeCheckoutBtn" aria-label="Cancel Checkout"><i class="fas fa-times"></i> <span data-i18n="cancel">Cancel</span></button>
+        </div>
+        <div class="checkout-container">
+            <div>
+                <div class="checkout-section">
+                    <h3 data-i18n="shippingLocation">Shipping & Location</h3>
+                    <div class="error-note" id="checkoutErrorMsg"><i class="fas fa-exclamation-triangle" style="margin-right: 5px;"></i> <span id="checkoutErrorText">Kindly fill the boxes with required information.</span></div>
+                    <div class="checkout-form-group"><label data-i18n="fullName">Full Name</label><input type="text" id="checkoutName" placeholder="Enter your full name"></div>
+                    <div class="checkout-form-group"><label data-i18n="streetAddress">Street Address</label><input type="text" id="checkoutStreet" placeholder="House number and street name"></div>
+                    <div class="input-row">
+                        <div class="checkout-form-group" style="flex: 1;"><label data-i18n="country">Country</label>
+                            <select id="checkoutCountry" onchange="updateCities()">
+                                <option value="" disabled selected data-i18n="selectCountry">Select Country</option>
+                                <option value="Egypt" data-i18n="egypt">Egypt</option>
+                                <option value="Turkey" data-i18n="turkey">Turkey</option>
+                            </select>
+                        </div>
+                        <div class="checkout-form-group" style="flex: 1;"><label data-i18n="governorate">Governorate</label><select id="checkoutCity"><option value="" disabled selected data-i18n="selectGov">Select Governorate</option></select></div>
+                    </div>
+                    <div class="checkout-form-group"><label data-i18n="phone">Phone</label><input type="tel" id="checkoutPhone" placeholder="01X XXXX XXXX / 05XX XXX XXXX"></div>
+                </div>
+                <div class="checkout-section" style="margin-top: 2rem;">
+                    <h3 data-i18n="paymentMethod">Payment Method</h3>
+                    <div class="payment-options">
+                        <label class="payment-option"><input type="radio" name="payment_method" value="cod" checked onchange="togglePaymentDetails()"><i class="fas fa-money-bill-wave" style="color: var(--accent); font-size: 1.2rem; margin: 0 10px;"></i> <span data-i18n="payArrival">Pay when you arrive (Cash on Delivery)</span></label>
+                        <label class="payment-option"><input type="radio" name="payment_method" value="card" onchange="togglePaymentDetails()"><i class="fas fa-credit-card" style="color: var(--accent); font-size: 1.2rem; margin: 0 10px;"></i> <span data-i18n="payNow">Pay now (Credit Card)</span></label>
+                    </div>
+                    <div class="credit-card-details" id="creditCardDetails">
+                        <div class="checkout-form-group"><label>Name on Card</label><input type="text" id="ccName" placeholder="Name as it appears on card"></div>
+                        <div class="checkout-form-group"><label>Card Number</label><input type="text" id="ccNumber" placeholder="XXXX XXXX XXXX XXXX" maxlength="19"></div>
+                        <div class="input-row">
+                            <div class="checkout-form-group" style="flex: 1;"><label>Expiry Date</label><input type="text" id="ccExpiry" placeholder="MM/YY" maxlength="5"></div>
+                            <div class="checkout-form-group" style="flex: 1;"><label>CVV</label><input type="text" id="ccCvv" placeholder="123" maxlength="4"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="checkout-section" style="height: fit-content; position: sticky; top: 6rem;">
+                <h3 data-i18n="orderSummary">Order Summary</h3>
+                <div class="order-summary-items" id="checkoutItemsContainer"></div>
+                <div class="price-breakdown">
+                    <div class="price-row"><span data-i18n="subtotal">Subtotal</span><span id="checkoutSubtotal">0</span></div>
+                    <div class="price-row"><span data-i18n="shippingEst">Shipping</span><span id="checkoutShipping">150</span></div>
+                    <div class="price-row total"><span data-i18n="total">Total</span><span id="checkoutGrandTotal">0</span></div>
+                </div>
+                <button class="checkout-btn" id="placeOrderBtn" style="margin-top: 1.5rem;"><i class="fas fa-check-circle"></i> <span data-i18n="confirmOrder">Confirm & Place Order</span></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header"><h2 data-i18n="yourCart">Your Cart</h2><button class="close-cart" id="closeCartBtn" aria-label="Close Cart"><i class="fas fa-times"></i></button></div>
+        <div class="cart-items" id="cartItemsContainer"></div>
+        <div class="cart-footer">
+            <div class="cart-total-wrap"><span data-i18n="total">Total:</span><span id="cartTotalDisplay">0</span></div>
+            <button class="checkout-btn" id="cartCheckoutBtn"><i class="fas fa-lock"></i> <span data-i18n="proceedCheckout">Proceed to Checkout</span></button>
+        </div>
+    </div>
+
+    <div id="page-portal" class="page-view active">
+        <section class="portal-hero"><div class="slogan-container"><h1>Where <span class="highlight">Anatolia</span> Meets the <span class="highlight">Nile</span></h1></div><p data-i18n="portalSubtitle">The Unified House of Heritage & Luxury Living</p></section>
+        <section class="portal-slideshow-section nav-sound-trigger" onclick="switchPage('page-wear', 'theme-wear')" role="button" tabindex="0" aria-label="Go to Wear Section"><div class="slideshow-bg" id="slide-wear"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=1920" class="active" alt="Wear 1"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&q=80&w=1920" alt="Wear 2"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&q=80&w=1920" alt="Wear 3"></div><div class="slideshow-overlay"><h2>KHATFA | Wear</h2><span class="btn-white-outline" data-i18n="explore">Explore Collection</span></div></section>
+        <section class="portal-slideshow-section nav-sound-trigger" onclick="switchPage('page-furniture', 'theme-furniture')" role="button" tabindex="0" aria-label="Go to Furniture Section"><div class="slideshow-bg" id="slide-furniture"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&q=80&w=1920" class="active" alt="Furniture 1"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&q=80&w=1920" alt="Furniture 2"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=1920" alt="Furniture 3"></div><div class="slideshow-overlay"><h2>KHATFA | Furniture</h2><span class="btn-white-outline" data-i18n="explore">Explore Collection</span></div></section>
+        <section class="portal-slideshow-section nav-sound-trigger" onclick="switchPage('page-accessories', 'theme-accessories')" role="button" tabindex="0" aria-label="Go to Accessories Section"><div class="slideshow-bg" id="slide-accessories"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=1920" class="active" alt="Accessories 1"><img src="https://images.unsplash.com/photo-1599643478514-4a4e06d554c3?auto=format&fit=crop&q=80&w=1920" alt="Accessories 2"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&q=80&w=1920" alt="Accessories 3"></div><div class="slideshow-overlay"><h2>KHATFA | Accessories</h2><span class="btn-white-outline" data-i18n="explore">Explore Collection</span></div></section>
+    </div>
+
+    <div id="page-followup" class="page-view">
+        <div class="followup-card">
+            <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+            <h2 class="followup-title" data-i18n="orderReceived">Order Received!</h2>
+            <div class="order-info-box"><span data-i18n="orderNum">Order ID:</span> <strong id="generatedOrderId">#KH-10294</strong></div>
+            <p class="followup-msg" data-i18n="followUpStatus">We are following up your order and you will be informed as soon as possible.</p>
+            <button class="btn" onclick="switchPage('page-portal', 'theme-portal')" data-i18n="backHome">Back to Home</button>
+        </div>
+        <section class="join-family-section">
+            <h2 class="join-family-title">Aren't you In yet !?</h2>
+            <p class="join-family-text" data-i18n="joinFamilyNote">Join khatfa family to be able to follow up on your order without any inconveniences</p>
+            <div class="tg-links-container">
+                <a href="https://t.me/khatfa_eg" target="_blank" class="tg-btn tg-eg"><i class="fab fa-telegram-plane"></i> Khatfa Egypt</a>
+                <a href="https://t.me/+yxBqaOKjIgU1MmJk" target="_blank" class="tg-btn tg-turk"><i class="fab fa-telegram-plane"></i> Khatfa Turkey</a>
+            </div>
+        </section>
+    </div>
+
+    <div id="page-settings" class="page-view">
+        <div style="min-height: 80vh; display: flex; align-items: center; justify-content: center; padding: 20px;">
+            <div class="auth-box" style="display: block; animation: fadeIn 0.4s ease; padding: 3rem; width: 100%; max-width: 500px;">
+                <h2 style="margin-bottom: 1.5rem;" data-i18n="selectCurrency">Currency</h2>
+                <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 3rem;"><button class="btn-outline curr-btn" data-curr="EGP" onclick="setCurrency('EGP')" style="padding: 15px; font-size:1.1rem; display:flex; justify-content:space-between;"><span>🇪🇬 Egypt</span> <strong>EGP</strong></button><button class="btn-outline curr-btn" data-curr="TRY" onclick="setCurrency('TRY')" style="padding: 15px; font-size:1.1rem; display:flex; justify-content:space-between;"><span>🇹🇷 Turkey</span> <strong>TRY</strong></button></div>
+                <h2 style="margin-bottom: 1.5rem;" data-i18n="selectLanguage">Language</h2>
+                <div style="display: flex; flex-direction: column; gap: 10px;"><button class="btn-outline lang-btn" data-lang="en" onclick="setLanguage('en')" style="padding: 15px;"><span>🇬🇧 English</span></button><button class="btn-outline lang-btn" data-lang="ar" onclick="setLanguage('ar')" style="padding: 15px;"><span>🇪🇬 العربية</span></button><button class="btn-outline lang-btn" data-lang="tr" onclick="setLanguage('tr')" style="padding: 15px;"><span>🇹🇷 Türkçe</span></button></div>
+                <button class="btn" style="background: none; border: none; color: var(--text); opacity: 0.6; text-decoration: underline; cursor: pointer; margin-top: 2rem; width:100%;" onclick="goBackToCategory()" data-i18n="cancel">Back to store</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-search" class="page-view">
+        <div class="search-page-layout">
+            <aside class="filters-sidebar"><h3 data-i18n="filterBy">Filter By</h3><div class="filter-group" id="filters-wear"><h4 data-i18n="clothingSize">Clothing Size</h4><label class="filter-option"><input type="checkbox" onchange="applyFilters()"> S</label><label class="filter-option"><input type="checkbox" onchange="applyFilters()"> M</label><label class="filter-option"><input type="checkbox" onchange="applyFilters()"> L</label><label class="filter-option"><input type="checkbox" onchange="applyFilters()"> XL</label><h4 style="margin-top: 1.5rem;" data-i18n="fitType">Fit Type</h4><label class="filter-option"><input type="checkbox" onchange="applyFilters()"> Slim Fit</label><label class="filter-option"><input type="checkbox" onchange="applyFilters()"> Oversized</label></div><div class="filter-group" id="filters-furniture"><h4 data-i18n="dimensions">Dimensions</h4><label class="filter-option"><input type="checkbox" onchange="applyFilters()"> Compact</label><label class="filter-option"><input type="checkbox" onchange="applyFilters()"> Standard</label><label class="filter-option"><input type="checkbox" onchange="applyFilters()"> Large</label><h4 style="margin-top: 1.5rem;" data-i18n="material">Material</h4><label class="filter-option"><input type="checkbox" onchange="applyFilters()"> Wood</label><label class="filter-option"><input type="checkbox" onchange="applyFilters()"> Glass</label><label class="filter-option"><input type="checkbox" onchange="applyFilters()"> Velvet</label></div><div class="filter-group" id="filters-accessories"><h4 data-i18n="catAcc">Category</h4><label class="filter-option"><input type="checkbox" onchange="applyFilters()"> Rings</label><label class="filter-option"><input type="checkbox" onchange="applyFilters()"> Bags</label><label class="filter-option"><input type="checkbox" onchange="applyFilters()"> Bracelets</label><h4 style="margin-top: 1.5rem;" data-i18n="material">Material</h4><label class="filter-option"><input type="checkbox" onchange="applyFilters()"> Gold</label><label class="filter-option"><input type="checkbox" onchange="applyFilters()"> Leather</label></div></aside>
+            <main class="search-results-area"><div class="search-results-header"><h2 id="searchResultsTitle" data-i18n="allResults">All Results</h2><span class="search-results-count" id="searchResultsCount">0 items found</span></div><div class="products" style="padding: 0;" id="searchGrid"></div></main>
+        </div>
+    </div>
+
+    <div id="page-product" class="page-view">
+        <div class="pdp-container"><div class="pdp-image-col"><img id="pdpImg" src="" alt="Product"></div><div class="pdp-info-col"><div class="pdp-brand-tag" id="pdpBrand">Khatfa Collection</div><h1 class="pdp-title" id="pdpTitle">Product Title</h1><div class="pdp-price" id="pdpPrice">EGP 0</div><div class="pdp-variant-selector" id="pdpVariantContainer" style="display: none;"><label id="pdpVariantLabel">Select Option</label><select id="pdpVariantSelect"></select></div><div class="pdp-desc" id="pdpDesc">Detailed product description.</div><ul class="pdp-features" id="pdpFeatures"></ul><div class="pdp-actions"><button id="pdpAddToCartBtn" class="btn" style="width: 100%;"><i class="fas fa-shopping-bag" style="margin-right: 10px;"></i> <span data-i18n="addToCart">Add to Cart</span></button></div></div></div>
+        <div class="related-section"><h3 data-i18n="mightLike">You might also like</h3><div class="products" style="padding: 2rem 0;" id="pdpRelatedGrid"></div></div>
+    </div>
+
+    <div id="page-wear" class="page-view"><div class="products-container-full"><section class="products" id="grid-wear" style="padding:0;"></section></div></div>
+    <div id="page-furniture" class="page-view"><div class="products-container-full"><section class="products" id="grid-furniture" style="padding:0;"></section></div></div>
+    <div id="page-accessories" class="page-view"><div class="products-container-full"><section class="products" id="grid-accessories" style="padding:0;"></section></div></div>
+
+    <footer>
+        <div style="text-align: center; padding: 3rem 2rem 2rem; border-top: 1px solid var(--hdr-border); margin-top: 4rem;">
+            <div class="footer-links"><a href="#" data-i18n="aboutUs">About Us</a><a href="#" data-i18n="contactUs">Contact Us</a><a href="#" data-i18n="shippingPolicy">Shipping Policy</a><a href="#" data-i18n="returnPolicy">Return/Exchange</a><a href="#" data-i18n="termsService">Terms of Service</a><a href="#" data-i18n="privacyPolicy">Privacy Policy</a></div>
+            <div style="opacity: 0.6; font-size: 0.9rem;">&copy; 2026 KHATFA <span class="arabic-logo" style="font-family: 'Aref Ruqaa', serif; font-size: 1.2rem;">| خطفة</span>. All Rights Reserved.</div>
+        </div>
+    </footer>
+<script>
+        // --- 1. SAFE STORAGE HELPERS ---
+        const memStorage = {};
+        function getSafeStorage(key, defaultValue) { try { return localStorage.getItem(key) || memStorage[key] || defaultValue; } catch(e) { return memStorage[key] || defaultValue; } }
+        function setSafeStorage(key, value) { memStorage[key] = value; try { localStorage.setItem(key, value); } catch(e) {} }
+        function removeSafeStorage(key) { delete memStorage[key]; try { localStorage.removeItem(key); } catch(e) {} }
+
+        // --- 2. SOUND ENGINE ---
+        const AudioContext = window.AudioContext || window.webkitAudioContext; let audioCtx;
+        function initAudio() { if (!audioCtx) { try { audioCtx = new AudioContext(); } catch(e){} } }
+        function playSound(freq, type, duration, vol) { try { initAudio(); if(!audioCtx) return; const osc = audioCtx.createOscillator(); const gainNode = audioCtx.createGain(); osc.type = type; osc.frequency.setValueAtTime(freq, audioCtx.currentTime); gainNode.gain.setValueAtTime(vol, audioCtx.currentTime); gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration); osc.connect(gainNode); gainNode.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + duration); } catch (e) {} }
+        const playActionSound = () => playSound(1000, 'sine', 0.15, 0.2); const playNavSound = () => playSound(600, 'triangle', 0.1, 0.1); const playSuccessSound = () => { playSound(800, 'sine', 0.1, 0.15); setTimeout(() => playSound(1200, 'sine', 0.2, 0.2), 100); }; const playDeleteSound = () => playSound(200, 'sawtooth', 0.1, 0.15);
+        document.body.addEventListener('click', initAudio, { once: true });
+
+        // --- 3. I18N & CURRENCY ---
+        let currentLang = getSafeStorage('khatfa_lang', 'en'); let currentCurrency = getSafeStorage('khatfa_currency', 'EGP');
+        const i18n = {
+            en: { goBack: "Go Back", searchTitle: "Search Khatfa", searchDesc: "Select a category to find exactly what you need.", catAll: "All", catWear: "Wear", catFurniture: "Furniture", catAcc: "Accessories", showResults: "Show Results", signInTitle: "Sign In", loginRequired: "Oops, you need to log in to checkout properly.", emailNotFound: "We do not recognize this email or password.", continue: "Continue", noAccount: "You don't have an email?", signUpFree: "Sign up its for free!", createAccTitle: "Create Account", joinFamily: "Join our family", checkoutTitle: "Checkout", cancel: "Cancel", shippingLocation: "Shipping & Location", fullName: "Full Name", streetAddress: "Street Address", country: "Country", egypt: "Egypt", turkey: "Turkey", governorate: "Governorate/Province", selectCountry: "Select Country", selectGov: "Select Province", phone: "Phone", paymentMethod: "Payment Method", payArrival: "Pay when you arrive (Cash on Delivery)", payNow: "Pay now (Credit Card)", orderSummary: "Order Summary", subtotal: "Subtotal", shippingEst: "Shipping", total: "Total", confirmOrder: "Confirm & Place Order", yourCart: "Your Cart", proceedCheckout: "Proceed to Checkout", filterBy: "Filter By", clothingSize: "Clothing Size", fitType: "Fit Type", dimensions: "Dimensions", material: "Material", allResults: "All Results", portalSubtitle: "The Unified House of Heritage & Luxury Living", explore: "Explore Collection", addToCart: "Add to Cart", mightLike: "You might also like", emptyCart: "Your cart is currently empty.", selectCurrency: "Currency", selectLanguage: "Language", aboutUs: "About Us", contactUs: "Contact Us", shippingPolicy: "Shipping Policy", returnPolicy: "Return/Exchange", termsService: "Terms of Service", privacyPolicy: "Privacy Policy", orderReceived: "Order Received!", followUpStatus: "We are following up your order and you will be informed as soon as possible.", joinFamilyNote: "Join khatfa family to be able to follow up on your order without any inconveniences", orderNum: "Order ID:", backHome: "Back to Home" },
+            ar: { goBack: "الرجوع", searchTitle: "البحث في خطفه", searchDesc: "اختر القسم للبحث بدقة.", catAll: "الكل", catWear: "ملابس", catFurniture: "أثاث", catAcc: "إكسسوارات", showResults: "إظهار النتائج", signInTitle: "تسجيل الدخول", loginRequired: "عفواً، يجب تسجيل الدخول لإتمام الطلب.", emailNotFound: "البريد الإلكتروني أو كلمة المرور غير صحيحة.", continue: "متابعة", noAccount: "ليس لديك حساب؟", signUpFree: "أنشئ حساب مجاناً!", createAccTitle: "إنشاء حساب", joinFamily: "انضم لعائلتنا", checkoutTitle: "إتمام الطلب", cancel: "إلغاء", shippingLocation: "الشحن والعنوان", fullName: "الاسم الكامل", streetAddress: "اسم الشارع ورقم المنزل", country: "الدولة", egypt: "مصر", turkey: "تركيا", governorate: "المحافظة/الولاية", selectCountry: "اختر الدولة", selectGov: "اختر المحافظة", phone: "رقم الهاتف", paymentMethod: "طريقة الدفع", payArrival: "الدفع عند الاستلام", payNow: "الدفع الآن (بطاقة ائتمان)", orderSummary: "ملخص الطلب", subtotal: "المجموع الفرعي", shippingEst: "الشحن", total: "الإجمالي", confirmOrder: "تأكيد الطلب", yourCart: "سلة المشتريات", proceedCheckout: "الذهاب للدفع", filterBy: "تصفية بـ", clothingSize: "المقاس", fitType: "نوع القصة", dimensions: "الحجم", material: "الخامة", allResults: "كل النتائج", portalSubtitle: "بوابة الفخامة والتراث الموحدة", explore: "استكشف المجموعة", addToCart: "أضف للسلة", mightLike: "قد يعجبك أيضاً", emptyCart: "سلة المشتريات فارغة حالياً.", selectCurrency: "العملة", selectLanguage: "اللغة", aboutUs: "من نحن", contactUs: "اتصل بنا", shippingPolicy: "سياسة الشحن", returnPolicy: "الاستبدال والاسترجاع", termsService: "شروط الخدمة", privacyPolicy: "سياسة الخصوصية", orderReceived: "تم استلام طلبك بنجاح!", followUpStatus: "نحن نتابع طلبك الآن وسيتم إبلاغك بالتحديثات في أقرب وقت ممكن.", joinFamilyNote: "انضم إلى عائلة خطفة لتتمكن من متابعة طلبك بسهولة ودون أي عقبات.", orderNum: "رقم الطلب:", backHome: "العودة للرئيسية" },
+            tr: { goBack: "Geri Git", searchTitle: "Khatfa'da Ara", searchDesc: "Kategori seçin.", catAll: "Tümü", catWear: "Giyim", catFurniture: "Mobilya", catAcc: "Aksesuar", showResults: "Sonuçları Göster", signInTitle: "Giriş Yap", loginRequired: "Ödeme yapmak için giriş yapmalısınız.", emailNotFound: "Geçersiz e-posta veya şifre.", continue: "Devam Et", noAccount: "Hesabınız yok mu?", signUpFree: "Ücretsiz kayıt olun!", createAccTitle: "Hesap Oluştur", joinFamily: "Ailemize Katılın", checkoutTitle: "Ödeme", cancel: "İptal", shippingLocation: "Teslimat ve Adres", fullName: "Ad Soyad", streetAddress: "Sokak ve Kapı No", country: "Ülke", egypt: "Mısır", turkey: "Türkiye", governorate: "İl/Bölge", selectCountry: "Ülke Seç", selectGov: "İl Seç", phone: "Telefon", paymentMethod: "Ödeme Yöntemi", payArrival: "Kapıda Ödeme", payNow: "Şimdi Öde (Kredi Kartı)", orderSummary: "Sipariş Özeti", subtotal: "Ara Toplam", shippingEst: "Kargo", total: "Toplam", confirmOrder: "Siparişi Onayla", yourCart: "Sepetiniz", proceedCheckout: "Ödemeye Geç", filterBy: "Filtrele", clothingSize: "Beden", fitType: "Kesim", dimensions: "Boyutlar", material: "Materyal", allResults: "Tüm Sonuçlar", portalSubtitle: "Miras ve Lüks Yaşamın Birleşik Evi", explore: "Koleksiyonu Keşfet", addToCart: "Sepete Ekle", mightLike: "Şunlar da hoşunuza gidebilir", emptyCart: "Sepetiniz şu anda boş.", selectCurrency: "Para Birimi", selectLanguage: "Dil", aboutUs: "Hakkımızda", contactUs: "Bize Ulaşın", shippingPolicy: "Teslimat Politikası", returnPolicy: "İade/Değişim", termsService: "Hizmet Şartları", privacyPolicy: "Gizlilik Politikası", orderReceived: "Siparişiniz Alındı!", followUpStatus: "Siparişinizi takip ediyoruz ve mümkün olan en kısa sürede bilgilendirileceksiniz.", joinFamilyNote: "Herhangi bir aksaklık yaşamadan siparişinizi takip edebilmek için Khatfa ailesine katılın.", orderNum: "Sipariş No:", backHome: "Ana Sayfaya Dön" }
+        };
+        let exchangeRates = { 'EGP': 1, 'TRY': 0.65 };
+        async function fetchLiveRates() { try { const r = await fetch('https://api.exchangerate-api.com/v4/latest/EGP'); const d = await r.json(); if(d && d.rates && d.rates.TRY) { exchangeRates['TRY'] = d.rates.TRY; if(typeof renderCategoryGrids === 'function') renderCategoryGrids(); if(typeof renderCart === 'function') renderCart(); } } catch (e) {} } fetchLiveRates();
+        const currencySymbols = { 'EGP': 'EGP ', 'TRY': '₺' };
+        function formatPrice(egpPrice) { const converted = egpPrice * exchangeRates[currentCurrency]; return currencySymbols[currentCurrency] + converted.toLocaleString(undefined, {minimumFractionDigits: currentCurrency === 'EGP' ? 0 : 2, maximumFractionDigits: 2}); }
+
+        function updateActiveSettingsButtons() {
+            document.querySelectorAll('.curr-btn').forEach(b => { b.style.background = b.getAttribute('data-curr') === currentCurrency ? 'var(--accent)' : 'transparent'; b.style.color = b.getAttribute('data-curr') === currentCurrency ? '#fff' : 'var(--text)'; });
+            document.querySelectorAll('.lang-btn').forEach(b => { b.style.background = b.getAttribute('data-lang') === currentLang ? 'var(--accent)' : 'transparent'; b.style.color = b.getAttribute('data-lang') === currentLang ? '#fff' : 'var(--text)'; });
+        }
+        window.applySettings = function() {
+            try {
+                document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+                document.querySelectorAll('[data-i18n]').forEach(el => { const key = el.getAttribute('data-i18n'); if(i18n[currentLang] && i18n[currentLang][key]) el.innerHTML = i18n[currentLang][key]; });
+                const headerCurrencyTxt = document.getElementById('headerCurrencyTxt'); if(headerCurrencyTxt) headerCurrencyTxt.innerText = `${currentLang.toUpperCase()} | ${currentCurrency}`;
+                const backIcon = document.getElementById('backIcon'); if(backIcon) backIcon.className = currentLang === 'ar' ? 'fas fa-arrow-right' : 'fas fa-arrow-left';
+                updateActiveSettingsButtons(); if(typeof renderCategoryGrids === 'function') renderCategoryGrids(); if(typeof renderCart === 'function') renderCart(); if(typeof updateCities === 'function') updateCities();
+            } catch(e) { console.error(e); }
+        }
+        window.setCurrency = function(c) { playSuccessSound(); currentCurrency = c; setSafeStorage('khatfa_currency', c); window.applySettings(); }
+        window.setLanguage = function(l) { playSuccessSound(); currentLang = l; setSafeStorage('khatfa_lang', l); window.applySettings(); }
+
+        // --- 4. NAVIGATION ---
+        let lastCategoryPage = 'page-portal'; let lastTheme = 'theme-portal';
+        window.switchPage = function(pageId, themeClass) {
+            playNavSound();
+            if(!['page-product', 'page-search', 'page-portal', 'page-settings', 'page-followup'].includes(pageId)) { lastCategoryPage = pageId; lastTheme = themeClass; }
+            document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(pageId); if(target) target.classList.add('active');
+            document.body.className = themeClass;
+            const backBtn = document.getElementById('backBtn'); if(backBtn) backBtn.style.display = pageId === 'page-portal' ? 'none' : 'inline-block';
+            window.scrollTo(0, 0);
+        };
+        window.goBackToCategory = function() {
+            const isSub = document.getElementById('page-product')?.classList.contains('active') || document.getElementById('page-search')?.classList.contains('active') || document.getElementById('page-settings')?.classList.contains('active');
+            if (isSub) switchPage(lastCategoryPage, lastTheme); else switchPage('page-portal', 'theme-portal');
+        };
+        function initSlideshows() { const groups = ['slide-wear', 'slide-furniture', 'slide-accessories']; groups.forEach(groupId => { let current = 0; const images = document.querySelectorAll(`#${groupId} img`); if(images.length > 1) { setInterval(() => { images[current].classList.remove('active'); current = (current + 1) % images.length; images[current].classList.add('active'); }, 4500); } }); } initSlideshows();
+
+        // --- 5. PRODUCT DATABASE (ALL 80 PRODUCTS TRANSLATED) ---
+        const productsDB = {
+            'w1': { id: 'w1', category: 'wear', theme: 'theme-wear', name: {en: 'Anatolian Linen Trench', ar: 'معطف كتان أناضولي', tr: 'Anadolu Keten Trençkot'}, price: 3200, img: 'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'A perfectly tailored linen trench coat offering breathable elegance.', ar: 'معطف كتان مفصل بعناية يوفر أناقة وراحة مسامية.', tr: 'Nefes alabilen zarafet sunan, mükemmel dikimli keten trençkot.'}, features: ['100% Organic Linen', 'Double-breasted front'], size: ['S', 'M', 'L'], fit: 'Slim Fit', variants: ['Size S', 'Size M', 'Size L'], variantLabel: 'Select Size' },
+            'w2': { id: 'w2', category: 'wear', theme: 'theme-wear', name: {en: 'Bosphorus Silk Gown', ar: 'فستان حرير البوسفور', tr: 'Boğaziçi İpek Elbise'}, price: 5500, img: 'https://images.unsplash.com/photo-1550639525-c97d455acf70?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'Fluid and striking silk gown featuring subtle heritage-inspired embroidery.', ar: 'فستان حريري انسيابي وجذاب يتميز بتطريزات رقيقة مستوحاة من التراث.', tr: 'İnce miras ilhamlı nakışlara sahip, akıcı ve çarpıcı ipek elbise.'}, features: ['Pure Mulberry Silk', 'Hand-stitched detailing'], size: ['M', 'L', 'XL'], fit: 'Oversized', variants: ['Size M', 'Size L', 'Size XL'], variantLabel: 'Select Size' },
+            'w3': { id: 'w3', category: 'wear', theme: 'theme-wear', name: {en: 'Cairo Cotton Abaya', ar: 'عباءة قطن القاهرة', tr: 'Kahire Pamuklu Abaya'}, price: 2800, img: 'https://images.unsplash.com/photo-1589465885857-44edb59bbff2?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'Classic Egyptian cotton abaya with modern minimalist cuts.', ar: 'عباءة من القطن المصري الكلاسيكي بقصات عصرية بسيطة.', tr: 'Modern minimalist kesimlere sahip klasik Mısır pamuğu abaya.'}, features: ['Premium Egyptian Cotton', 'Breathable fabric'], size: ['M', 'L', 'XL'], fit: 'Oversized', variants: ['Black', 'Navy Blue', 'Olive'], variantLabel: 'Select Color' },
+            'w4': { id: 'w4', category: 'wear', theme: 'theme-wear', name: {en: 'Cappadocia Wool Cardigan', ar: 'كارديجان صوف كابادوكيا', tr: 'Kapadokya Yün Hırka'}, price: 4100, img: 'https://images.unsplash.com/photo-1434389678369-18342cb3110b?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'Warm and stylish oversized wool cardigan for chilly evenings.', ar: 'كارديجان صوف واسع وأنيق لليالي الباردة.', tr: 'Serin akşamlar için sıcak ve şık büyük beden yün hırka.'}, features: ['Merino Wool', 'Hand-knitted pattern'], size: ['S', 'M', 'L'], fit: 'Oversized', variants: ['Size S', 'Size M', 'Size L'], variantLabel: 'Select Size' },
+            'w5': { id: 'w5', category: 'wear', theme: 'theme-wear', name: {en: 'Luxor Velvet Blazer', ar: 'بليزر مخملي الأقصر', tr: 'Luksor Kadife Blazer'}, price: 6200, img: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'A rich velvet blazer that adds instant luxury to any outfit.', ar: 'بليزر مخملي غني يضفي فخامة فورية على أي إطلالة.', tr: 'Her kıyafete anında lüks katan zengin kadife blazer.'}, features: ['Silk-blend Velvet', 'Tailored fit'], size: ['M', 'L', 'XL'], fit: 'Slim Fit', variants: ['Emerald Green', 'Burgundy'], variantLabel: 'Select Color' },
+            'w6': { id: 'w6', category: 'wear', theme: 'theme-wear', name: {en: 'Sinai Desert Kaftan', ar: 'قفطان صحراء سيناء', tr: 'Sina Çölü Kaftanı'}, price: 3500, img: 'https://images.unsplash.com/photo-1515347619362-7dd3cb429074?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'Lightweight flowing kaftan perfect for summer getaways.', ar: 'قفطان خفيف الوزن وانسيابي مثالي لعطلات الصيف.', tr: 'Yaz tatilleri için mükemmel hafif ve dökümlü kaftan.'}, features: ['Chiffon blend', 'Embroidered neckline'], size: ['M', 'L'], fit: 'Oversized', variants: ['Sand', 'White'], variantLabel: 'Select Color' },
+            'w7': { id: 'w7', category: 'wear', theme: 'theme-wear', name: {en: 'Istanbul Leather Jacket', ar: 'جاكيت جلد إسطنبول', tr: 'İstanbul Deri Ceket'}, price: 8500, img: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'Genuine Turkish leather biker jacket with premium metal hardware.', ar: 'جاكيت بايكر من الجلد التركي الأصلي مع إكسسوارات معدنية فاخرة.', tr: 'Birinci sınıf metal aksesuarlara sahip gerçek Türk derisi motorcu ceketi.'}, features: ['Full-grain leather', 'Quilted lining'], size: ['M', 'L', 'XL'], fit: 'Slim Fit', variants: ['Size M', 'Size L', 'Size XL'], variantLabel: 'Select Size' },
+            'w8': { id: 'w8', category: 'wear', theme: 'theme-wear', name: {en: 'Aswan Linen Shirt', ar: 'قميص كتان أسوان', tr: 'Asvan Keten Gömlek'}, price: 1800, img: 'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'Breathable everyday linen shirt with a relaxed collar.', ar: 'قميص كتان يومي مسامي مع ياقة مريحة.', tr: 'Rahat yakalı, nefes alabilen günlük keten gömlek.'}, features: ['100% Linen', 'Coconut shell buttons'], size: ['S', 'M', 'L', 'XL'], fit: 'Standard', variants: ['White', 'Beige', 'Sky Blue'], variantLabel: 'Select Color' },
+            'w9': { id: 'w9', category: 'wear', theme: 'theme-wear', name: {en: 'Galata Silk Scarf Top', ar: 'توب وشاح حرير غلطة', tr: 'Galata İpek Eşarp Üst'}, price: 2100, img: 'https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'Versatile silk top inspired by traditional Turkish scarf motifs.', ar: 'توب حريري متعدد الاستخدامات مستوحى من زخارف الأوشحة التركية.', tr: 'Geleneksel Türk eşarp motiflerinden ilham alan çok yönlü ipek üst.'}, features: ['Printed Silk', 'Adjustable tie back'], size: ['S', 'M'], fit: 'Slim Fit', variants: ['Pattern A', 'Pattern B'], variantLabel: 'Select Pattern' },
+            'w10': { id: 'w10', category: 'wear', theme: 'theme-wear', name: {en: 'Fayoum Woven Vest', ar: 'سترة منسوجة الفيوم', tr: 'Feyyum Dokuma Yelek'}, price: 2900, img: 'https://images.unsplash.com/photo-1520975954732-57dd22299614?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'Hand-woven cotton vest with intricate geometric details.', ar: 'سترة قطنية منسوجة يدويًا بتفاصيل هندسية معقدة.', tr: 'Karmaşık geometrik detaylara sahip el dokuması pamuklu yelek.'}, features: ['Hand-loomed cotton', 'Open front'], size: ['M', 'L'], fit: 'Standard', variants: ['Size M', 'Size L'], variantLabel: 'Select Size' },
+            'w11': { id: 'w11', category: 'wear', theme: 'theme-wear', name: {en: 'Izmir Pleated Skirt', ar: 'تنورة بكسرات إزمير', tr: 'İzmir Pileli Etek'}, price: 3400, img: 'https://images.unsplash.com/photo-1582142306909-195724d33ffc?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'Elegant midi pleated skirt with a subtle metallic sheen.', ar: 'تنورة ميدي أنيقة بكسرات ولمعان معدني خفيف.', tr: 'Hafif metalik parlaklığa sahip zarif pileli midi etek.'}, features: ['Satin finish', 'Elastic waistband'], size: ['S', 'M', 'L'], fit: 'Standard', variants: ['Gold', 'Silver'], variantLabel: 'Select Color' },
+            'w12': { id: 'w12', category: 'wear', theme: 'theme-wear', name: {en: 'Alexandria Cotton Trousers', ar: 'بنطلون قطن الإسكندرية', tr: 'İskenderiye Pamuklu Pantolon'}, price: 2200, img: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'High-waisted wide-leg trousers for ultimate comfort.', ar: 'بنطلون واسع الساقين بخصر عالي لراحة مطلقة.', tr: 'Maksimum rahatlık için yüksek belli, geniş paçalı pantolon.'}, features: ['Egyptian Cotton', 'Wide leg cut'], size: ['M', 'L', 'XL'], fit: 'Oversized', variants: ['Cream', 'Black'], variantLabel: 'Select Color' },
+            'w13': { id: 'w13', category: 'wear', theme: 'theme-wear', name: {en: 'Antalya Summer Dress', ar: 'فستان صيفي أنطاليا', tr: 'Antalya Yazlık Elbise'}, price: 4800, img: 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'Flowy tiered summer dress perfect for coastal breezes.', ar: 'فستان صيفي بطبقات انسيابية مثالي لنسيم الساحل.', tr: 'Kıyı rüzgarları için mükemmel, katlı dökümlü yazlık elbise.'}, features: ['Lightweight cotton blend', 'Tiered skirt'], size: ['S', 'M', 'L'], fit: 'Standard', variants: ['Size S', 'Size M', 'Size L'], variantLabel: 'Select Size' },
+            'w14': { id: 'w14', category: 'wear', theme: 'theme-wear', name: {en: 'Bursa Knitted Sweater', ar: 'سويتر محبوك بورصة', tr: 'Bursa Örgü Kazak'}, price: 3600, img: 'https://images.unsplash.com/photo-1614975058789-41316d0e2e9c?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'Chunky cable-knit sweater with a cozy turtleneck.', ar: 'سويتر محبوك بغرز سميكة مع ياقة عالية مريحة.', tr: 'Rahat boğazlı, kalın saç örgülü kazak.'}, features: ['Cotton-wool blend', 'Cable knit'], size: ['M', 'L', 'XL'], fit: 'Oversized', variants: ['Oatmeal', 'Charcoal'], variantLabel: 'Select Color' },
+            'w15': { id: 'w15', category: 'wear', theme: 'theme-wear', name: {en: 'Alexandria Silk Blouse', ar: 'بلوزة حرير الإسكندرية', tr: 'İskenderiye İpek Bluz'}, price: 2400, img: 'https://images.unsplash.com/photo-1551799517-eb8f03cb5e6a?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'Lightweight silk blouse with pearl buttons and a relaxed fit.', ar: 'بلوزة حريرية خفيفة مع أزرار من اللؤلؤ وقصة مريحة.', tr: 'İnci düğmeli ve rahat kesimli hafif ipek bluz.'}, features: ['100% Silk', 'Pearl buttons'], size: ['S', 'M', 'L'], fit: 'Standard', variants: ['White', 'Dusty Rose'], variantLabel: 'Select Color' },
+            'w16': { id: 'w16', category: 'wear', theme: 'theme-wear', name: {en: 'Cappadocia Balloon Dress', ar: 'فستان بالون كابادوكيا', tr: 'Kapadokya Balon Elbise'}, price: 4200, img: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'Voluminous midi dress inspired by the hot air balloons of Cappadocia.', ar: 'فستان ميدي منفوش مستوحى من مناطيد الهواء الساخن في كابادوكيا.', tr: 'Kapadokya sıcak hava balonlarından ilham alan hacimli midi elbise.'}, features: ['Cotton Poplin', 'Hidden pockets'], size: ['S', 'M'], fit: 'Oversized', variants: ['Size S', 'Size M'], variantLabel: 'Select Size' },
+            'w17': { id: 'w17', category: 'wear', theme: 'theme-wear', name: {en: 'Sinai Nomad Cloak', ar: 'عباءة بدوية سيناء', tr: 'Sina Göçebe Pelerini'}, price: 5100, img: 'https://images.unsplash.com/photo-1509539662397-116cb90542f1?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'Heavy wool blend cloak with deep hood, perfect for winter layers.', ar: 'عباءة ثقيلة من مزيج الصوف مع غطاء رأس عميق، مثالية للشتاء.', tr: 'Kış katmanları için mükemmel, derin kapüşonlu ağır yün karışımı pelerin.'}, features: ['Wool blend', 'Deep hood'], size: ['M', 'L', 'XL'], fit: 'Oversized', variants: ['Charcoal', 'Desert Sand'], variantLabel: 'Select Color' },
+            'w18': { id: 'w18', category: 'wear', theme: 'theme-wear', name: {en: 'Izmir Coastal Linen Pants', ar: 'بنطلون كتان ساحلي إزمير', tr: 'İzmir Sahil Keten Pantolon'}, price: 2100, img: 'https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'Drawstring linen pants offering maximum comfort and breezy style.', ar: 'بنطلون كتان برباط يوفر أقصى درجات الراحة والأناقة الصيفية.', tr: 'Maksimum konfor ve havadar stil sunan ipli keten pantolon.'}, features: ['100% Linen', 'Drawstring waist'], size: ['S', 'M', 'L', 'XL'], fit: 'Standard', variants: ['Size S', 'Size M', 'Size L', 'Size XL'], variantLabel: 'Select Size' },
+            'w19': { id: 'w19', category: 'wear', theme: 'theme-wear', name: {en: 'Ankara Tailored Suit', ar: 'بدلة مفصلة أنقرة', tr: 'Ankara Özel Dikim Takım'}, price: 12000, img: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'Two-piece modern tailored suit cut from premium Turkish wool.', ar: 'بدلة حديثة من قطعتين مفصلة من الصوف التركي الفاخر.', tr: 'Birinci sınıf Türk yününden kesilmiş iki parçalı modern özel dikim takım.'}, features: ['Premium Wool', 'Tailored fit'], size: ['M', 'L', 'XL'], fit: 'Slim Fit', variants: ['Navy', 'Black'], variantLabel: 'Select Color' },
+            'w20': { id: 'w20', category: 'wear', theme: 'theme-wear', name: {en: 'Fayoum Oasis Tunic', ar: 'تونيك واحة الفيوم', tr: 'Feyyum Vahası Tunik'}, price: 2600, img: 'https://images.unsplash.com/photo-1618244972963-dbee1a7edc95?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'Longline cotton tunic with subtle geometric embroidery on the collar.', ar: 'تونيك قطني طويل مع تطريز هندسي رقيق على الياقة.', tr: 'Yakada ince geometrik nakışlı uzun pamuklu tunik.'}, features: ['Egyptian Cotton', 'Hand embroidery'], size: ['S', 'M', 'L'], fit: 'Standard', variants: ['White', 'Olive'], variantLabel: 'Select Color' },
+            'w21': { id: 'w21', category: 'wear', theme: 'theme-wear', name: {en: 'Galata Night Skirt', ar: 'تنورة سهرة غلطة', tr: 'Galata Gece Eteği'}, price: 3800, img: 'https://images.unsplash.com/photo-1583496924840-023a1a6b0c26?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'Flowing maxi skirt in rich dark tones, perfect for evening wear.', ar: 'تنورة ماكسي انسيابية بدرجات داكنة غنية، مثالية للسهرات.', tr: 'Gece giyimi için mükemmel, zengin koyu tonlarda dökümlü maksi etek.'}, features: ['Silk blend', 'Maxi length'], size: ['S', 'M', 'L'], fit: 'Slim Fit', variants: ['Size S', 'Size M', 'Size L'], variantLabel: 'Select Size' },
+            'w22': { id: 'w22', category: 'wear', theme: 'theme-wear', name: {en: 'Bosphorus Wool Coat', ar: 'معطف صوف البوسفور', tr: 'Boğaziçi Yün Kaban'}, price: 8900, img: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'Structured long wool coat featuring a sharp lapel and deep pockets.', ar: 'معطف صوف طويل منظم يتميز بطية صدر حادة وجيوب عميقة.', tr: 'Keskin klapa ve derin ceplere sahip yapılandırılmış uzun yün kaban.'}, features: ['Heavy Wool', 'Satin lining'], size: ['M', 'L', 'XL'], fit: 'Standard', variants: ['Camel', 'Black'], variantLabel: 'Select Color' },
+            'w23': { id: 'w23', category: 'wear', theme: 'theme-wear', name: {en: 'Luxor Temple Kimono', ar: 'كيمونو معبد الأقصر', tr: 'Luksor Tapınağı Kimonosu'}, price: 4500, img: 'https://images.unsplash.com/photo-1583391733958-d25e07fac044?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'Light kimono-style outerwear with golden thread accents.', ar: 'رداء خفيف بتصميم الكيمونو مع لمسات من الخيوط الذهبية.', tr: 'Altın iplik vurgulu hafif kimono tarzı dış giyim.'}, features: ['Viscose blend', 'Gold thread details'], size: ['M', 'L'], fit: 'Oversized', variants: ['Size M', 'Size L'], variantLabel: 'Select Size' },
+            'w24': { id: 'w24', category: 'wear', theme: 'theme-wear', name: {en: 'Aswan Cotton Shorts', ar: 'شورت قطن أسوان', tr: 'Asvan Pamuklu Şort'}, price: 1600, img: 'https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'Breathable, relaxed-fit cotton shorts for peak summer days.', ar: 'شورت قطني مسامي بقصة مريحة لأيام الصيف الحارة.', tr: 'Yaz günleri için nefes alabilen, rahat kesim pamuklu şort.'}, features: ['100% Cotton', 'Elastic waist'], size: ['S', 'M', 'L', 'XL'], fit: 'Standard', variants: ['Beige', 'Navy'], variantLabel: 'Select Color' },
+            'w25': { id: 'w25', category: 'wear', theme: 'theme-wear', name: {en: 'Antalya Resort Shirt', ar: 'قميص منتجع أنطاليا', tr: 'Antalya Tatil Gömleği'}, price: 2300, img: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'Camp-collar resort shirt featuring a subtle Mediterranean print.', ar: 'قميص منتجع بياقة مفتوحة يتميز بطبعة البحر المتوسط الرقيقة.', tr: 'Hafif Akdeniz baskısına sahip kamp yakalı tatil gömleği.'}, features: ['Rayon fabric', 'Camp collar'], size: ['M', 'L', 'XL'], fit: 'Slim Fit', variants: ['Size M', 'Size L', 'Size XL'], variantLabel: 'Select Size' },
+            'w26': { id: 'w26', category: 'wear', theme: 'theme-wear', name: {en: 'Istanbul Streetwear Hoodie', ar: 'هودي شبابي إسطنبول', tr: 'İstanbul Sokak Modası Kapüşonlu'}, price: 3100, img: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'Heavyweight oversized hoodie blending modern streetwear with heritage cuts.', ar: 'هودي واسع وثقيل يمزج بين أزياء الشارع العصرية والقصات التراثية.', tr: 'Modern sokak modasını miras kesimlerle harmanlayan ağır büyük beden kapüşonlu.'}, features: ['Heavyweight Cotton', 'Drop shoulder'], size: ['M', 'L', 'XL'], fit: 'Oversized', variants: ['Stone', 'Black'], variantLabel: 'Select Color' },
+            'w27': { id: 'w27', category: 'wear', theme: 'theme-wear', name: {en: 'Karnak Evening Gown', ar: 'فستان سهرة الكرنك', tr: 'Karnak Gece Elbisesi'}, price: 9500, img: 'https://images.unsplash.com/photo-1566160983803-12d7fc7afdd1?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'Show-stopping evening gown with architectural draping.', ar: 'فستان سهرة مبهر مع طيات هندسية جذابة.', tr: 'Mimari dökümlü gösterişli gece elbisesi.'}, features: ['Premium Crepe', 'Architectural drape'], size: ['S', 'M', 'L'], fit: 'Slim Fit', variants: ['Crimson', 'Midnight'], variantLabel: 'Select Color' },
+            'w28': { id: 'w28', category: 'wear', theme: 'theme-wear', name: {en: 'Ephesus Embroidered Top', ar: 'توب مطرز أفسس', tr: 'Efes İşlemeli Üst'}, price: 2800, img: 'https://images.unsplash.com/photo-1564257631407-4ebd1f9ea046?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Wear', desc: {en: 'Peasant-style top featuring authentic Aegean embroidery.', ar: 'توب ريفي يتميز بتطريز أصيل من بحر إيجة.', tr: 'Otantik Ege nakışlarına sahip köylü tarzı üst.'}, features: ['Cotton Muslin', 'Authentic Embroidery'], size: ['S', 'M', 'L'], fit: 'Standard', variants: ['Size S', 'Size M', 'Size L'], variantLabel: 'Select Size' },
+            'f1': { id: 'f1', category: 'furniture', theme: 'theme-furniture', name: {en: 'Glass-Top Dining Table', ar: 'ترابيزة طعام سطح زجاجي', tr: 'Cam Tablalı Yemek Masası'}, price: 4500, img: 'https://i.postimg.cc/3W7mZcWm/Screenshot-20260423-215408.jpg', brand: 'KHATFA | Furniture', desc: {en: 'A masterpiece of modern design. Elegant glass-top dining table.', ar: 'تحفة من التصميم الحديث. طاولة طعام زجاجية أنيقة.', tr: 'Modern tasarımın başyapıtı. Zarif cam tablalı yemek masası.'}, features: ['Premium Tempered Glass', 'Modern Base'], dimensions: 'Standard', material: 'Glass' },
+            'f2': { id: 'f2', category: 'furniture', theme: 'theme-furniture', name: {en: '2 Nesting Poufs with Glass', ar: '2 بوف داخلين مع سطح زجاجي', tr: 'Camlı 2 İç İçe Puf'}, price: 18000, img: 'https://i.postimg.cc/jCKPhFCf/Screenshot-20260423-215417.jpg', brand: 'KHATFA | Furniture', desc: {en: 'Two comfortably upholstered poufs that nest beneath a glass frame.', ar: 'اثنان من البوف المريح المنجد ببراعة يندمجان تحت إطار زجاجي.', tr: 'Cam çerçevenin altına yerleşen rahat döşemeli iki puf.'}, features: ['Space-saving design', 'High-density foam'], dimensions: 'Compact', material: 'Glass' },
+            'f3': { id: 'f3', category: 'furniture', theme: 'theme-furniture', name: {en: 'HP DeskJet Advantage Printer', ar: 'طابعة HP DeskJet Advantage', tr: 'HP DeskJet Advantage Yazıcı'}, price: 15000, img: 'https://i.postimg.cc/JtmZQ2tk/Screenshot-20260423-215448.jpg', brand: 'KHATFA | Office', desc: {en: 'The ultimate home office essential printer.', ar: 'الطابعة الأساسية المثالية للمكتب المنزلي.', tr: 'Ev ofisi için vazgeçilmez mükemmel yazıcı.'}, features: ['Wireless printing', 'Scanner included'], material: 'Other' },
+            'f4': { id: 'f4', category: 'furniture', theme: 'theme-furniture', name: {en: 'Anatolia Walnut Dining Table', ar: 'طاولة طعام جوز الأناضول', tr: 'Anadolu Ceviz Yemek Masası'}, price: 24000, img: 'https://images.unsplash.com/photo-1577140917170-285929fb55b7?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Furniture', desc: {en: 'Solid walnut dining table seating up to 8 guests.', ar: 'طاولة طعام من الجوز الصلب تتسع لـ 8 أشخاص.', tr: '8 kişiye kadar oturma kapasiteli masif ceviz yemek masası.'}, features: ['Solid Turkish Walnut', 'Live-edge finish'], dimensions: 'Large', material: 'Wood' },
+            'f5': { id: 'f5', category: 'furniture', theme: 'theme-furniture', name: {en: 'Cairo Vintage Velvet Chair', ar: 'كرسي مخملي كلاسيكي القاهرة', tr: 'Kahire Vintage Kadife Sandalye'}, price: 8500, img: 'https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Furniture', desc: {en: 'Plush velvet accent chair with brass-tipped wooden legs.', ar: 'كرسي مخملي فخم مع أرجل خشبية بأطراف نحاسية.', tr: 'Pirinç uçlu ahşap bacaklara sahip pelüş kadife vurgulu sandalye.'}, features: ['Premium Velvet', 'Ergonomic backrest'], dimensions: 'Standard', material: 'Velvet', variants: ['Royal Blue', 'Mustard Yellow'], variantLabel: 'Select Color' },
+            'f6': { id: 'f6', category: 'furniture', theme: 'theme-furniture', name: {en: 'Mamluk Brass Coffee Table', ar: 'طاولة قهوة نحاسية مملوكية', tr: 'Memlük Pirinç Sehpa'}, price: 9200, img: 'https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Furniture', desc: {en: 'Hand-hammered brass coffee table inspired by Islamic art.', ar: 'طاولة قهوة نحاسية مطروقة يدويًا مستوحاة من الفن الإسلامي.', tr: 'İslam sanatından ilham alan, elde dövülmüş pirinç sehpa.'}, features: ['Solid Brass', 'Intricate engravings'], dimensions: 'Standard', material: 'Gold' },
+            'f7': { id: 'f7', category: 'furniture', theme: 'theme-furniture', name: {en: 'Cappadocia Stone Lamp', ar: 'مصباح حجري كابادوكيا', tr: 'Kapadokya Taş Lamba'}, price: 3100, img: 'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Furniture', desc: {en: 'Ambient table lamp carved from natural sandstone.', ar: 'مصباح طاولة محفور من الحجر الرملي الطبيعي لإضاءة خافتة.', tr: 'Doğal kumtaşından oyulmuş ortam masa lambası.'}, features: ['Natural Stone Base', 'Linen shade'], dimensions: 'Compact', material: 'Wood' },
+            'f8': { id: 'f8', category: 'furniture', theme: 'theme-furniture', name: {en: 'Nile Rattan Lounge Chair', ar: 'كرسي استرخاء راتان النيل', tr: 'Nil Rattan Şezlong'}, price: 6800, img: 'https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Furniture', desc: {en: 'Comfortable indoor/outdoor lounge chair handwoven from natural rattan.', ar: 'كرسي استرخاء داخلي/خارجي مريح منسوج يدويًا من الراتان الطبيعي.', tr: 'Doğal rattandan el dokuması rahat iç/dış mekan şezlong.'}, features: ['Natural Rattan', 'Weather-resistant cushion'], dimensions: 'Large', material: 'Wood' },
+            'f9': { id: 'f9', category: 'furniture', theme: 'theme-furniture', name: {en: 'Ottoman Geometric Rug', ar: 'سجادة هندسية عثمانية', tr: 'Osmanlı Geometrik Halı'}, price: 12500, img: 'https://images.unsplash.com/photo-1581539250439-c96689b516dd?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Furniture', desc: {en: 'Hand-knotted wool rug featuring classic Ottoman motifs.', ar: 'سجادة صوف معقودة يدويًا تتميز بزخارف عثمانية كلاسيكية.', tr: 'Klasik Osmanlı motiflerini içeren el dokuması yün halı.'}, features: ['100% Wool', 'Hand-dyed colors'], dimensions: 'Large', material: 'Velvet' },
+            'f10': { id: 'f10', category: 'furniture', theme: 'theme-furniture', name: {en: 'Alexandria Arched Mirror', ar: 'مرآة مقوسة الإسكندرية', tr: 'İskenderiye Kemerli Ayna'}, price: 5400, img: 'https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Furniture', desc: {en: 'Large floor-standing mirror with a gold-leaf arched frame.', ar: 'مرآة أرضية كبيرة مع إطار مقوس مطلي بورق الذهب.', tr: 'Altın varaklı kemerli çerçeveye sahip büyük ayaklı ayna.'}, features: ['Shatterproof glass', 'Gold-leaf frame'], dimensions: 'Large', material: 'Glass' },
+            'f11': { id: 'f11', category: 'furniture', theme: 'theme-furniture', name: {en: 'Izmir Olive Wood Sideboard', ar: 'خزانة خشب زيتون إزمير', tr: 'İzmir Zeytin Ağacı Büfe'}, price: 19000, img: 'https://images.unsplash.com/photo-1604578762246-41134e37f9cc?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Furniture', desc: {en: 'Spacious storage sideboard crafted from rich olive wood.', ar: 'خزانة تخزين واسعة مصنوعة من خشب الزيتون الغني.', tr: 'Zengin zeytin ağacından üretilmiş geniş depolama büfesi.'}, features: ['Olive Wood', 'Soft-close drawers'], dimensions: 'Large', material: 'Wood' },
+            'f12': { id: 'f12', category: 'furniture', theme: 'theme-furniture', name: {en: 'Fayoum Pottery Vases (Set of 3)', ar: 'فازات فخار الفيوم (طقم 3)', tr: 'Feyyum Çömlek Vazolar (3\'lü Set)'}, price: 2800, img: 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Furniture', desc: {en: 'Set of three hand-thrown terracotta vases from Fayoum.', ar: 'مجموعة من ثلاث مزهريات طينية مصنوعة يدويًا من الفيوم.', tr: 'Feyyum\'dan üçlü el yapımı pişmiş toprak vazo seti.'}, features: ['Handcrafted Terracotta', 'Water-safe interior'], dimensions: 'Compact', material: 'Other' },
+            'f13': { id: 'f13', category: 'furniture', theme: 'theme-furniture', name: {en: 'Bosphorus Glass Chandelier', ar: 'ثريا زجاجية البوسفور', tr: 'Boğaziçi Cam Avize'}, price: 14500, img: 'https://images.unsplash.com/photo-1543248939-ff40856f65d4?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Furniture', desc: {en: 'Stunning blown-glass chandelier with brass accents.', ar: 'ثريا مذهلة من الزجاج المنفوخ مع لمسات نحاسية.', tr: 'Pirinç vurgulu çarpıcı üfleme cam avize.'}, features: ['Hand-blown glass globes', 'Adjustable height'], dimensions: 'Large', material: 'Glass' },
+            'f14': { id: 'f14', category: 'furniture', theme: 'theme-furniture', name: {en: 'Giza Pyramid Bookshelf', ar: 'مكتبة هرم الجيزة', tr: 'Giza Piramit Kitaplık'}, price: 6500, img: 'https://images.unsplash.com/photo-1594620302200-9a762244a156?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Furniture', desc: {en: 'A geometric A-frame bookshelf crafted from solid oak.', ar: 'مكتبة هندسية على شكل حرف A مصنوعة من خشب البلوط الصلب.', tr: 'Masif meşeden üretilmiş geometrik A-iskelet kitaplık.'}, features: ['Solid Oak', 'A-frame design'], dimensions: 'Large', material: 'Wood' },
+            'f15': { id: 'f15', category: 'furniture', theme: 'theme-furniture', name: {en: 'Ankara Leather Sofa', ar: 'أريكة جلدية أنقرة', tr: 'Ankara Deri Kanepe'}, price: 32000, img: 'https://images.unsplash.com/photo-1550254478-ead40cc54513?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Furniture', desc: {en: 'Premium 3-seater sofa wrapped in rich, distressed Turkish leather.', ar: 'أريكة فاخرة تتسع لثلاثة أشخاص مغطاة بجلد تركي معتق غني.', tr: 'Zengin, eskitilmiş Türk derisine sarılmış birinci sınıf 3 kişilik kanepe.'}, features: ['Top-grain Leather', 'Hardwood frame'], dimensions: 'Large', material: 'Leather' },
+            'f16': { id: 'f16', category: 'furniture', theme: 'theme-furniture', name: {en: 'Nile River Wood Bench', ar: 'مقعد خشب نهر النيل', tr: 'Nil Nehri Ahşap Bank'}, price: 4800, img: 'https://images.unsplash.com/photo-1506898667547-42e22a46e125?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Furniture', desc: {en: 'Rustic dining or entryway bench with natural live edges.', ar: 'مقعد ريفي للطعام أو المدخل بحواف خشبية طبيعية.', tr: 'Doğal canlı kenarlara sahip rustik yemek veya giriş bankı.'}, features: ['Acacia Wood', 'Live edge'], dimensions: 'Standard', material: 'Wood' },
+            'f17': { id: 'f17', category: 'furniture', theme: 'theme-furniture', name: {en: 'Izmir Marble Dining Table', ar: 'طاولة طعام رخام إزمير', tr: 'İzmir Mermer Yemek Masası'}, price: 28000, img: 'https://images.unsplash.com/photo-1604578762246-41134e37f9cc?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Furniture', desc: {en: 'Stunning round dining table featuring an Aegean marble top.', ar: 'طاولة طعام دائرية مذهلة تتميز بسطح من رخام إيجة.', tr: 'Ege mermeri tablalı çarpıcı yuvarlak yemek masası.'}, features: ['White Marble', 'Brass base'], dimensions: 'Large', material: 'Glass' }, 
+            'f18': { id: 'f18', category: 'furniture', theme: 'theme-furniture', name: {en: 'Cappadocia Cave Bed Frame', ar: 'إطار سرير كهف كابادوكيا', tr: 'Kapadokya Mağara Karyola'}, price: 18500, img: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Furniture', desc: {en: 'Low-profile solid wood bed frame inspired by minimalist cave dwellings.', ar: 'إطار سرير خشبي صلب منخفض مستوحى من مساكن الكهوف البسيطة.', tr: 'Minimalist mağara konutlarından ilham alan düşük profilli masif ahşap karyola.'}, features: ['Solid Pine', 'Platform design'], dimensions: 'Large', material: 'Wood' },
+            'f19': { id: 'f19', category: 'furniture', theme: 'theme-furniture', name: {en: 'Alexandria Coastal Desk', ar: 'مكتب ساحلي الإسكندرية', tr: 'İskenderiye Sahil Çalışma Masası'}, price: 7200, img: 'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Furniture', desc: {en: 'Lightwood writing desk with rattan drawer panels.', ar: 'مكتب للكتابة من الخشب الفاتح مع ألواح أدراج من الراتان.', tr: 'Rattan çekmece panelli açık renkli ahşap çalışma masası.'}, features: ['Ash wood', 'Rattan accents'], dimensions: 'Standard', material: 'Wood' },
+            'f20': { id: 'f20', category: 'furniture', theme: 'theme-furniture', name: {en: 'Bursa Silk Armchair', ar: 'كرسي بذراعين حرير بورصة', tr: 'Bursa İpek Koltuk'}, price: 11000, img: 'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Furniture', desc: {en: 'Luxurious armchair upholstered in heavy raw silk blend.', ar: 'كرسي بذراعين فاخر منجد بمزيج من الحرير الخام الثقيل.', tr: 'Ağır ham ipek karışımıyla döşenmiş lüks koltuk.'}, features: ['Silk blend upholstery', 'Deep seating'], dimensions: 'Standard', material: 'Velvet', variants: ['Ivory', 'Teal'], variantLabel: 'Select Color' },
+            'f21': { id: 'f21', category: 'furniture', theme: 'theme-furniture', name: {en: 'Mamluk Geometric Cabinet', ar: 'خزانة هندسية مملوكية', tr: 'Memlük Geometrik Dolap'}, price: 15500, img: 'https://images.unsplash.com/photo-1595514535311-8178d8a7c134?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Furniture', desc: {en: 'Tall storage cabinet featuring intricate laser-cut Islamic geometry.', ar: 'خزانة تخزين طويلة تتميز بهندسة إسلامية معقدة مقطوعة بالليزر.', tr: 'Lazer kesim karmaşık İslam geometrisine sahip uzun saklama dolabı.'}, features: ['Walnut veneer', 'Laser-cut doors'], dimensions: 'Large', material: 'Wood' },
+            'f22': { id: 'f22', category: 'furniture', theme: 'theme-furniture', name: {en: 'Topkapi Royal Ottoman', ar: 'بوف ملكي توبكابي', tr: 'Topkapı Kraliyet Pufu'}, price: 4200, img: 'https://images.unsplash.com/photo-1558211583-04e84be1a701?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Furniture', desc: {en: 'A deeply tufted, oversized velvet ottoman that doubles as a coffee table.', ar: 'بوف مخملي كبير الحجم بأزرار عميقة يمكن استخدامه كطاولة قهوة.', tr: 'Sehpa olarak da kullanılabilen, derin düğmeli, büyük boy kadife puf.'}, features: ['Button tufted', 'Solid wood legs'], dimensions: 'Compact', material: 'Velvet' },
+            'f23': { id: 'f23', category: 'furniture', theme: 'theme-furniture', name: {en: 'Fayoum Rattan Stool', ar: 'مقعد راتان الفيوم', tr: 'Feyyum Rattan Tabure'}, price: 1800, img: 'https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Furniture', desc: {en: 'Versatile woven rattan stool, perfect as extra seating or a side table.', ar: 'مقعد راتان منسوج متعدد الاستخدامات، مثالي كمقعد إضافي أو طاولة جانبية.', tr: 'Ekstra oturma veya yan sehpa olarak mükemmel, çok yönlü dokuma rattan tabure.'}, features: ['100% Rattan', 'Lightweight'], dimensions: 'Compact', material: 'Wood' },
+            'f24': { id: 'f24', category: 'furniture', theme: 'theme-furniture', name: {en: 'Sinai Desert Hammock Chair', ar: 'كرسي أرجوحة صحراء سيناء', tr: 'Sina Çölü Hamak Sandalyesi'}, price: 3500, img: 'https://images.unsplash.com/photo-1596079811436-e053f3e25d25?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Furniture', desc: {en: 'Suspended macrame hammock chair for indoor or patio relaxation.', ar: 'كرسي أرجوحة مكرمية معلق للاسترخاء في الداخل أو في الفناء.', tr: 'İç mekan veya veranda keyfi için asılı makrome hamak sandalyesi.'}, features: ['Heavy cotton rope', 'Steel frame ring'], dimensions: 'Standard', material: 'Wood' },
+            'f25': { id: 'f25', category: 'furniture', theme: 'theme-furniture', name: {en: 'Istanbul Vintage Chest', ar: 'صندوق كلاسيكي إسطنبول', tr: 'İstanbul Vintage Sandık'}, price: 8800, img: 'https://images.unsplash.com/photo-1585336142131-4e782e4f0ceb?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Furniture', desc: {en: 'Restored vintage-style wooden trunk with heavy brass locks.', ar: 'صندوق خشبي على الطراز الكلاسيكي المرمم مع أقفال نحاسية ثقيلة.', tr: 'Ağır pirinç kilitli restore edilmiş vintage tarzı ahşap sandık.'}, features: ['Reclaimed wood', 'Brass hardware'], dimensions: 'Standard', material: 'Wood' },
+            'f26': { id: 'f26', category: 'furniture', theme: 'theme-furniture', name: {en: 'Aswan Granite Coffee Table', ar: 'طاولة قهوة جرانيت أسوان', tr: 'Asvan Granit Sehpa'}, price: 14000, img: 'https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Furniture', desc: {en: 'A bold, heavy coffee table carved from solid dark Aswan granite.', ar: 'طاولة قهوة ثقيلة وجريئة منحوتة من جرانيت أسوان الداكن الصلب.', tr: 'Masif koyu Asvan granitinden oyulmuş cesur, ağır bir sehpa.'}, features: ['Solid Granite', 'Polished top'], dimensions: 'Standard', material: 'Glass' },
+            'a1': { id: 'a1', category: 'accessories', theme: 'theme-accessories', name: {en: 'Luxor Gold Cuff', ar: 'سوار ذهبي الأقصر', tr: 'Luksor Altın Kelepçe'}, price: 2500, img: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Accessories', desc: {en: 'A striking statement piece inspired by Pharaonic jewelry.', ar: 'قطعة مميزة وجذابة مستوحاة من المجوهرات الفرعونية.', tr: 'Firavun takılarından ilham alan çarpıcı bir ifade parçası.'}, features: ['18k Gold Plated Brass', 'Adjustable fit'], material: 'Gold', type: 'Bracelets', variants: ['Standard Fit', 'Wide Fit'], variantLabel: 'Select Fit' },
+            'a2': { id: 'a2', category: 'accessories', theme: 'theme-accessories', name: {en: 'Iznik Leather Tote', ar: 'حقيبة جلد إزنيق', tr: 'İznik Deri Çanta'}, price: 4800, img: 'https://images.unsplash.com/photo-1599643478514-4a4e06d554c3?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Accessories', desc: {en: 'Crafted from supple, full-grain leather, this tote is spacious enough for daily essentials.', ar: 'مصنوعة من جلد محبب بالكامل ومرن، واسعة بما يكفي للأساسيات اليومية.', tr: 'Yumuşak, sırçalı deriden üretilen bu çanta günlük ihtiyaçlar için yeterince geniştir.'}, features: ['Full-grain calfskin', 'Suede interior lining'], material: 'Leather', type: 'Bags', variants: ['Tan Brown', 'Midnight Black'], variantLabel: 'Select Color' },
+            'a3': { id: 'a3', category: 'accessories', theme: 'theme-accessories', name: {en: 'Nefertiti Emerald Ring', ar: 'خاتم زمرد نفرتيتي', tr: 'Nefertiti Zümrüt Yüzük'}, price: 3200, img: 'https://images.unsplash.com/photo-1605100804763-247f67b2548e?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Accessories', desc: {en: 'Vintage-inspired ring featuring a lab-grown emerald stone.', ar: 'خاتم مستوحى من الطراز العتيق يتميز بحجر زمرد مزروع في المختبر.', tr: 'Laboratuvar yapımı zümrüt taşlı, vintage ilhamlı yüzük.'}, features: ['18k Gold Plated', 'Lab-grown Emerald'], material: 'Gold', type: 'Rings', variants: ['Size 6', 'Size 7', 'Size 8'], variantLabel: 'Select Ring Size' },
+            'a4': { id: 'a4', category: 'accessories', theme: 'theme-accessories', name: {en: 'Galata Woven Crossbody', ar: 'حقيبة كروس منسوجة غلطة', tr: 'Galata Dokuma Çapraz Çanta'}, price: 3600, img: 'https://images.unsplash.com/photo-1584916201218-f4242ceb4809?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Accessories', desc: {en: 'Hand-woven leather crossbody bag with a distinctive pattern.', ar: 'حقيبة كروس جلدية منسوجة يدويًا بنمط مميز.', tr: 'Belirgin bir desene sahip el dokuması deri çapraz çanta.'}, features: ['Woven Leather', 'Adjustable strap'], material: 'Leather', type: 'Bags', variants: ['Cognac', 'Espresso'], variantLabel: 'Select Color' },
+            'a5': { id: 'a5', category: 'accessories', theme: 'theme-accessories', name: {en: 'Karnak Lapis Bracelet', ar: 'سوار لازورد الكرنك', tr: 'Karnak Lapis Bileklik'}, price: 2900, img: 'https://images.unsplash.com/photo-1573408301145-b98c465448b1?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Accessories', desc: {en: 'Delicate chain bracelet adorned with deep blue Lapis Lazuli stones.', ar: 'سوار سلسلة رقيق مزين بأحجار اللازورد الزرقاء العميقة.', tr: 'Koyu mavi Lapis Lazuli taşlarıyla süslenmiş zarif zincir bileklik.'}, features: ['Lapis Lazuli stones', 'Sterling Silver base'], material: 'Gold', type: 'Bracelets' },
+            'a6': { id: 'a6', category: 'accessories', theme: 'theme-accessories', name: {en: 'Topkapi Pearl Drop Earrings', ar: 'أقراط لؤلؤ توبكابي', tr: 'Topkapı İnci Küpe'}, price: 2100, img: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Accessories', desc: {en: 'Elegant drop earrings featuring freshwater pearls.', ar: 'أقراط متدلية أنيقة تتميز بلآلئ المياه العذبة.', tr: 'Tatlı su incilerine sahip zarif damla küpeler.'}, features: ['Freshwater Pearls', 'Hypoallergenic posts'], material: 'Gold', type: 'Rings' },
+            'a7': { id: 'a7', category: 'accessories', theme: 'theme-accessories', name: {en: 'Siwa Woven Clutch', ar: 'حقيبة يد منسوجة سيوة', tr: 'Siva Dokuma Portföy'}, price: 1800, img: 'https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Accessories', desc: {en: 'Vibrant woven clutch made by artisans in the Siwa Oasis.', ar: 'حقيبة يد منسوجة نابضة بالحياة صنعها حرفيون في واحة سيوة.', tr: 'Siva Vahası\'ndaki zanaatkarlar tarafından yapılan canlı dokuma portföy.'}, features: ['Hand-dyed palm fronds', 'Magnetic closure'], material: 'Leather', type: 'Bags' },
+            'a8': { id: 'a8', category: 'accessories', theme: 'theme-accessories', name: {en: 'Anatolia Silver Signet Ring', ar: 'خاتم فضة أناضولي', tr: 'Anadolu Gümüş Mühür Yüzük'}, price: 2400, img: 'https://images.unsplash.com/photo-1620656798579-1984d9e97e1d?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Accessories', desc: {en: 'Heavy sterling silver signet ring with an engraved tulip motif.', ar: 'خاتم فضة إسترليني ثقيل محفور بزخارف زهرة التوليب.', tr: 'Oyulmuş lale motifli ağır som gümüş mühür yüzük.'}, features: ['925 Sterling Silver', 'Matte finish'], material: 'Gold', type: 'Rings', variants: ['Size 8', 'Size 9', 'Size 10'], variantLabel: 'Select Size' },
+            'a9': { id: 'a9', category: 'accessories', theme: 'theme-accessories', name: {en: 'Cleopatra Gold Choker', ar: 'طوق ذهبي كليوباترا', tr: 'Kleopatra Altın Gerdanlık'}, price: 5800, img: 'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Accessories', desc: {en: 'A rigid, polished gold choker necklace that commands attention.', ar: 'عقد ذهبي صلب ومصقول يلفت الأنظار.', tr: 'Dikkat çeken sert, cilalı altın gerdanlık.'}, features: ['24k Gold Plated', 'Hinged opening'], material: 'Gold', type: 'Bracelets' },
+            'a10': { id: 'a10', category: 'accessories', theme: 'theme-accessories', name: {en: 'Bodrum Canvas Weekender', ar: 'حقيبة قماشية بودروم', tr: 'Bodrum Kanvas Seyahat Çantası'}, price: 4200, img: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Accessories', desc: {en: 'Durable heavy-canvas weekend bag with leather handles.', ar: 'حقيبة عطلات قماشية متينة مع مقابض جلدية.', tr: 'Deri saplı, dayanıklı kalın kanvas hafta sonu çantası.'}, features: ['Heavyweight Canvas', 'Leather trim'], material: 'Leather', type: 'Bags', variants: ['Navy Stripe', 'Olive Green'], variantLabel: 'Select Color' },
+            'a11': { id: 'a11', category: 'accessories', theme: 'theme-accessories', name: {en: 'Pharaoh Tiger Eye Ring', ar: 'خاتم عين النمر الفرعوني', tr: 'Firavun Kaplan Gözü Yüzük'}, price: 3100, img: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Accessories', desc: {en: 'Bold gold ring featuring a polished Tiger Eye gemstone.', ar: 'خاتم ذهبي جريء يتميز بحجر عين النمر المصقول.', tr: 'Cilalı Kaplan Gözü değerli taşına sahip cesur altın yüzük.'}, features: ['Natural Tiger Eye', '18k Gold Plated'], material: 'Gold', type: 'Rings', variants: ['Size 7', 'Size 8'], variantLabel: 'Select Size' },
+            'a12': { id: 'a12', category: 'accessories', theme: 'theme-accessories', name: {en: 'Sultan Leather Briefcase', ar: 'حقيبة عمل جلدية السلطان', tr: 'Sultan Deri Evrak Çantası'}, price: 9500, img: 'https://images.unsplash.com/photo-1547949003-9792a18a2601?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Accessories', desc: {en: 'Professional slim briefcase crafted from rigid Turkish leather.', ar: 'حقيبة عمل رفيعة احترافية مصنوعة من الجلد التركي الصلب.', tr: 'Sert Türk derisinden üretilmiş profesyonel ince evrak çantası.'}, features: ['Rigid Leather', 'Brass lock'], material: 'Leather', type: 'Bags' },
+            'a13': { id: 'a13', category: 'accessories', theme: 'theme-accessories', name: {en: 'Giza Stackable Bangles', ar: 'أساور قابلة للتكديس الجيزة', tr: 'Giza İstiflenebilir Bilezikler'}, price: 3400, img: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Accessories', desc: {en: 'Set of 5 hammered gold bangles for the perfect stacked look.', ar: 'مجموعة من 5 أساور ذهبية مطروقة للحصول على مظهر مكدس مثالي.', tr: 'Mükemmel katmanlı görünüm için 5\'li dövülmüş altın bilezik seti.'}, features: ['18k Gold Plated', 'Hammered texture'], material: 'Gold', type: 'Bracelets' },
+            'a14': { id: 'a14', category: 'accessories', theme: 'theme-accessories', name: {en: 'Cleopatra Snake Ring', ar: 'خاتم ثعبان كليوباترا', tr: 'Kleopatra Yılan Yüzük'}, price: 1900, img: 'https://images.unsplash.com/photo-1605100804763-247f67b2548e?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Accessories', desc: {en: 'Intricate coiled snake ring with tiny emerald eyes.', ar: 'خاتم معقد على شكل ثعبان ملفوف بعيون صغيرة من الزمرد.', tr: 'Minik zümrüt gözlü karmaşık sarmal yılan yüzük.'}, features: ['18k Gold Plated', 'Emerald accents'], material: 'Gold', type: 'Rings', variants: ['Size 6', 'Size 7', 'Size 8'], variantLabel: 'Select Size' },
+            'a15': { id: 'a15', category: 'accessories', theme: 'theme-accessories', name: {en: 'Bosphorus Blue Pendant', ar: 'قلادة زرقاء البوسفور', tr: 'Boğaziçi Mavi Kolye Ucu'}, price: 2700, img: 'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Accessories', desc: {en: 'Deep blue sapphire pendant set in a minimalist gold chain.', ar: 'قلادة من الياقوت الأزرق العميق مثبتة في سلسلة ذهبية بسيطة.', tr: 'Minimalist altın zincirde derin mavi safir kolye ucu.'}, features: ['Lab-grown Sapphire', '14k Gold Chain'], material: 'Gold', type: 'Rings' },
+            'a16': { id: 'a16', category: 'accessories', theme: 'theme-accessories', name: {en: 'Anatolia Silver Choker', ar: 'طوق فضة أناضولي', tr: 'Anadolu Gümüş Gerdanlık'}, price: 3400, img: 'https://images.unsplash.com/photo-1599643478514-4a4e06d554c3?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Accessories', desc: {en: 'Heavy braided silver choker necklace.', ar: 'عقد فضي ضيق مجدول وثقيل.', tr: 'Ağır örgülü gümüş gerdanlık kolye.'}, features: ['925 Sterling Silver', 'Secure clasp'], material: 'Gold', type: 'Bracelets' },
+            'a17': { id: 'a17', category: 'accessories', theme: 'theme-accessories', name: {en: 'Karnak Sun Earrings', ar: 'أقراط شمس الكرنك', tr: 'Karnak Güneş Küpesi'}, price: 2200, img: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Accessories', desc: {en: 'Radiant sunburst stud earrings inspired by Ra.', ar: 'أقراط مشعة على شكل شمس مستوحاة من الإله رع.', tr: 'Ra\'dan ilham alan parlak güneş ışını çivili küpeler.'}, features: ['24k Gold Plated', 'Hypoallergenic'], material: 'Gold', type: 'Rings' },
+            'a18': { id: 'a18', category: 'accessories', theme: 'theme-accessories', name: {en: 'Iznik Tile Brooch', ar: 'بروش بلاط إزنيق', tr: 'İznik Çini Broş'}, price: 1500, img: 'https://images.unsplash.com/photo-1620656798579-1984d9e97e1d?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Accessories', desc: {en: 'Hand-painted ceramic brooch mirroring historic Iznik tiles.', ar: 'بروش سيراميك مطلي يدويًا يحاكي بلاط إزنيق التاريخي.', tr: 'Tarihi İznik çinilerini yansıtan el boyaması seramik broş.'}, features: ['Hand-painted ceramic', 'Silver pin'], material: 'Gold', type: 'Rings' },
+            'a19': { id: 'a19', category: 'accessories', theme: 'theme-accessories', name: {en: 'Nile Crocodile Cuff', ar: 'سوار تمساح النيل', tr: 'Nil Timsahı Kelepçe'}, price: 3800, img: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Accessories', desc: {en: 'Wide statement cuff with a crocodile skin texture.', ar: 'سوار عريض مميز بملمس جلد التمساح.', tr: 'Timsah derisi dokusuna sahip geniş ifade kelepçesi.'}, features: ['Gold-toned brass', 'Textured finish'], material: 'Gold', type: 'Bracelets' },
+            'a20': { id: 'a20', category: 'accessories', theme: 'theme-accessories', name: {en: 'Giza Gold Chain', ar: 'سلسلة ذهب الجيزة', tr: 'Giza Altın Zincir'}, price: 4100, img: 'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Accessories', desc: {en: 'Classic, heavy-link gold chain necklace. 18 inches.', ar: 'سلسلة ذهبية كلاسيكية بحلقات ثقيلة. 18 بوصة.', tr: 'Klasik, kalın zincirli altın kolye. 18 inç.'}, features: ['18k Gold Plated', 'Heavy links'], material: 'Gold', type: 'Bracelets' },
+            'a21': { id: 'a21', category: 'accessories', theme: 'theme-accessories', name: {en: 'Topkapi Emerald Drop', ar: 'قطرة زمرد توبكابي', tr: 'Topkapı Zümrüt Damla'}, price: 5200, img: 'https://images.unsplash.com/photo-1605100804763-247f67b2548e?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Accessories', desc: {en: 'Tear-drop emerald earrings framed with micro-zircons.', ar: 'أقراط زمرد على شكل قطرة محاطة بأحجار الزركون الدقيقة.', tr: 'Mikro zirkonlarla çevrelenmiş gözyaşı damlası zümrüt küpeler.'}, features: ['Lab-grown Emerald', 'Zircon halo'], material: 'Gold', type: 'Rings' },
+            'a22': { id: 'a22', category: 'accessories', theme: 'theme-accessories', name: {en: 'Fayoum Woven Hat', ar: 'قبعة منسوجة الفيوم', tr: 'Feyyum Dokuma Şapka'}, price: 1200, img: 'https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Accessories', desc: {en: 'Wide-brimmed sun hat woven from natural palm leaves.', ar: 'قبعة شمس بحافة عريضة منسوجة من سعف النخيل الطبيعي.', tr: 'Doğal palmiye yapraklarından dokunmuş geniş kenarlı güneş şapkası.'}, features: ['Natural Palm', 'Wide brim'], material: 'Leather', type: 'Bags' },
+            'a23': { id: 'a23', category: 'accessories', theme: 'theme-accessories', name: {en: 'Sinai Beaded Belt', ar: 'حزام مطرز سيناء', tr: 'Sina Boncuklu Kemer'}, price: 1600, img: 'https://images.unsplash.com/photo-1584916201218-f4242ceb4809?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Accessories', desc: {en: 'Hand-beaded leather belt featuring Bedouin patterns.', ar: 'حزام جلدي مطرز يدويًا يتميز بأنماط بدوية.', tr: 'Bedevi desenlerine sahip el boncuklu deri kemer.'}, features: ['Genuine Leather', 'Glass beads'], material: 'Leather', type: 'Bags', variants: ['Length 90cm', 'Length 100cm'], variantLabel: 'Select Length' },
+            'a24': { id: 'a24', category: 'accessories', theme: 'theme-accessories', name: {en: 'Alexandria Pearl Hairpin', ar: 'دبوس شعر لؤلؤ الإسكندرية', tr: 'İskenderiye İnci Toka'}, price: 850, img: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Accessories', desc: {en: 'Elegant gold-tone hairpin adorned with three large pearls.', ar: 'دبوس شعر أنيق ذهبي اللون مزين بثلاث لآلئ كبيرة.', tr: 'Üç büyük inci ile süslenmiş zarif altın tonlu saç tokası.'}, features: ['Imitation Pearls', 'Secure grip'], material: 'Gold', type: 'Rings' },
+            'a25': { id: 'a25', category: 'accessories', theme: 'theme-accessories', name: {en: 'Cappadocia Onyx Ring', ar: 'خاتم عقيق كابادوكيا', tr: 'Kapadokya Oniks Yüzük'}, price: 2600, img: 'https://images.unsplash.com/photo-1620656798579-1984d9e97e1d?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Accessories', desc: {en: 'Sleek silver ring featuring a flat-cut black onyx stone.', ar: 'خاتم فضي أنيق يتميز بحجر عقيق أسود مسطح.', tr: 'Düz kesim siyah oniks taşına sahip şık gümüş yüzük.'}, features: ['925 Silver', 'Black Onyx'], material: 'Gold', type: 'Rings', variants: ['Size 8', 'Size 9', 'Size 10'], variantLabel: 'Select Size' },
+            'a26': { id: 'a26', category: 'accessories', theme: 'theme-accessories', name: {en: 'Istanbul Silk Tie', ar: 'ربطة عنق حرير إسطنبول', tr: 'İstanbul İpek Kravat'}, price: 1400, img: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&q=80&w=600', brand: 'KHATFA | Accessories', desc: {en: 'Premium silk necktie featuring subtle Ottoman geometric patterns.', ar: 'ربطة عنق حريرية فاخرة تتميز بأنماط هندسية عثمانية دقيقة.', tr: 'İnce Osmanlı geometrik desenlerine sahip birinci sınıf ipek kravat.'}, features: ['100% Silk', 'Classic width'], material: 'Leather', type: 'Bags', variants: ['Navy', 'Burgundy'], variantLabel: 'Select Color' }
+        };
+// --- 6. RENDER LOGIC (عرض المنتجات) ---
+        function renderCategoryGrids() {
+            try {
+                const grids = { wear: document.getElementById('grid-wear'), furniture: document.getElementById('grid-furniture'), accessories: document.getElementById('grid-accessories') };
+                Object.keys(grids).forEach(k => { if(grids[k]) grids[k].innerHTML = ''; }); 
+                Object.values(productsDB).forEach(p => {
+                    const addToCartText = i18n[currentLang]?.addToCart || 'Add to Cart';
+                    const defaultVariant = p.variants ? p.variants[0] : '';
+                    const pName = typeof p.name === 'object' ? (p.name[currentLang] || p.name.en) : p.name;
+                    const cardHTML = `<div class="product-card"><div class="product-image-container" onclick="openProductPage('${p.id}')" tabindex="0" role="button" aria-label="View ${pName}"><img src="${p.img}" alt="${pName}"></div><h3 class="product-title">${pName}</h3><p class="product-price">${formatPrice(p.price)}</p><button class="btn-outline" onclick="addToCartFromData('${p.id}', '${pName.replace(/'/g, "\\'")}', ${p.price}, '${p.img}', '${defaultVariant}')">${addToCartText}</button></div>`;
+                    if(grids[p.category]) grids[p.category].insertAdjacentHTML('beforeend', cardHTML);
+                });
+            } catch (e) { console.error("Grid render error:", e); }
+        }
+
+        window.openProductPage = function(productId) {
+            try {
+                const product = productsDB[productId]; if(!product) return;
+                playActionSound();
+                const pName = typeof product.name === 'object' ? (product.name[currentLang] || product.name.en) : product.name;
+                const pDesc = typeof product.desc === 'object' ? (product.desc[currentLang] || product.desc.en) : product.desc;
+                document.getElementById('pdpImg').src = product.img; document.getElementById('pdpBrand').innerText = product.brand;
+                document.getElementById('pdpTitle').innerText = pName; document.getElementById('pdpPrice').innerText = formatPrice(product.price);
+                document.getElementById('pdpDesc').innerText = pDesc;
+                const variantContainer = document.getElementById('pdpVariantContainer'); const variantSelect = document.getElementById('pdpVariantSelect'); const variantLabel = document.getElementById('pdpVariantLabel');
+                if (product.variants && product.variants.length > 0) { variantLabel.innerText = product.variantLabel || 'Select Option'; variantSelect.innerHTML = product.variants.map(v => `<option value="${v}">${v}</option>`).join(''); variantContainer.style.display = 'block'; } else { variantContainer.style.display = 'none'; }
+                const featuresList = document.getElementById('pdpFeatures'); featuresList.innerHTML = ''; (product.features || []).forEach(f => { featuresList.insertAdjacentHTML('beforeend', `<li><i class="fas fa-check-circle"></i> ${f}</li>`); });
+                const btnText = i18n[currentLang]?.addToCart || 'Add to Cart'; const marginDir = currentLang === 'ar' ? 'margin-left' : 'margin-right';
+                const addBtn = document.getElementById('pdpAddToCartBtn'); addBtn.innerHTML = `<i class="fas fa-shopping-bag" style="${marginDir}: 10px;"></i> <span>${btnText}</span>`;
+                addBtn.onclick = () => { const selectedVariant = product.variants && product.variants.length > 0 ? variantSelect.value : ''; addToCartFromData(product.id, pName, product.price, product.img, selectedVariant); };
+                const relatedGrid = document.getElementById('pdpRelatedGrid'); relatedGrid.innerHTML = ''; let relatedCount = 0;
+                Object.values(productsDB).forEach(p => {
+                    if(p.category === product.category && p.id !== product.id && relatedCount < 3) {
+                        relatedCount++; const defaultVariant = p.variants ? p.variants[0] : ''; const relName = typeof p.name === 'object' ? (p.name[currentLang] || p.name.en) : p.name;
+                        relatedGrid.insertAdjacentHTML('beforeend', `<div class="product-card"><div class="product-image-container" onclick="openProductPage('${p.id}')"><img src="${p.img}" alt="${relName}"></div><h3 class="product-title">${relName}</h3><p class="product-price">${formatPrice(p.price)}</p><button class="btn-outline" onclick="addToCartFromData('${p.id}', '${relName.replace(/'/g, "\\'")}', ${p.price}, '${p.img}', '${defaultVariant}')">${btnText}</button></div>`);
+                    }
+                });
+                document.querySelector('.related-section').style.display = relatedCount === 0 ? 'none' : 'block';
+                switchPage('page-product', product.theme);
+            } catch(e) { console.error("PDP Error:", e); }
+        };
+
+        // --- 7. SEARCH & FILTERS (البحث والتصفية) ---
+        let selectedSearchCategory = 'all';
+        document.getElementById('openSearchModalBtn')?.addEventListener('click', () => { playNavSound(); document.getElementById('searchModalOverlay').classList.add('active'); document.getElementById('masterSearchInput').focus(); });
+        document.getElementById('closeSearchBtn')?.addEventListener('click', () => { playNavSound(); document.getElementById('searchModalOverlay').classList.remove('active'); });
+        document.querySelectorAll('.cat-btn').forEach(btn => { btn.addEventListener('click', function() { playNavSound(); document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('selected')); this.classList.add('selected'); selectedSearchCategory = this.getAttribute('data-search-cat'); }); });
+        document.getElementById('executeSearchBtn')?.addEventListener('click', executeSearch); document.getElementById('masterSearchInput')?.addEventListener('keypress', (e) => { if(e.key === 'Enter') executeSearch(); });
+        function executeSearch() {
+            playActionSound(); const query = document.getElementById('masterSearchInput').value.toLowerCase().trim(); document.getElementById('searchModalOverlay').classList.remove('active');
+            document.querySelectorAll('.filter-group').forEach(fg => { fg.classList.remove('active'); fg.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false); });
+            if(selectedSearchCategory !== 'all') { document.getElementById(`filters-${selectedSearchCategory}`)?.classList.add('active'); }
+            let theme = 'theme-portal'; if(selectedSearchCategory === 'wear') theme = 'theme-wear'; if(selectedSearchCategory === 'furniture') theme = 'theme-furniture'; if(selectedSearchCategory === 'accessories') theme = 'theme-accessories';
+            applyFilters(query, selectedSearchCategory); switchPage('page-search', theme);
+        }
+        window.applyFilters = function(overrideQuery = null, overrideCat = null) {
+            playNavSound(); const grid = document.getElementById('searchGrid'); if(grid) { grid.style.opacity = '0.3'; }
+            setTimeout(() => { 
+                const query = (overrideQuery !== null) ? overrideQuery : document.getElementById('masterSearchInput').value.toLowerCase().trim();
+                const cat = (overrideCat !== null) ? overrideCat : selectedSearchCategory;
+                const activeGroup = document.querySelector(`.filter-group.active`); let selectedFilters = { size: [], fit: [], dimensions: [], material: [], type: [] };
+                if (activeGroup) { const checkboxes = activeGroup.querySelectorAll('input[type="checkbox"]:checked'); checkboxes.forEach(cb => { const val = cb.parentElement.innerText.trim(); if(['S','M','L','XL'].includes(val)) selectedFilters.size.push(val); else if(['Slim Fit', 'Oversized'].includes(val)) selectedFilters.fit.push(val); else if(['Compact', 'Standard', 'Large'].includes(val)) selectedFilters.dimensions.push(val); else if(['Wood', 'Glass', 'Velvet', 'Gold', 'Leather'].includes(val)) selectedFilters.material.push(val); else if(['Rings', 'Bags', 'Bracelets'].includes(val)) selectedFilters.type.push(val); }); }
+                if(grid) grid.innerHTML = ''; let count = 0; const btnText = i18n[currentLang]?.addToCart || 'Add to Cart';
+                Object.values(productsDB).forEach(p => {
+                    const matchesCategory = cat === 'all' || p.category === cat;
+                    const pNameEN = typeof p.name === 'object' ? p.name.en.toLowerCase() : p.name.toLowerCase();
+                    const pNameAR = typeof p.name === 'object' ? p.name.ar.toLowerCase() : '';
+                    const pNameTR = typeof p.name === 'object' ? p.name.tr.toLowerCase() : '';
+                    const matchesQuery = query === '' || pNameEN.includes(query) || pNameAR.includes(query) || pNameTR.includes(query);
+                    let matchesFilters = true;
+                    if(selectedFilters.size.length > 0 && (!p.size || !p.size.some(s => selectedFilters.size.includes(s)))) matchesFilters = false;
+                    if(selectedFilters.fit.length > 0 && p.fit !== undefined && !selectedFilters.fit.includes(p.fit)) matchesFilters = false;
+                    if(selectedFilters.dimensions.length > 0 && p.dimensions !== undefined && !selectedFilters.dimensions.includes(p.dimensions)) matchesFilters = false;
+                    if(selectedFilters.material.length > 0 && p.material !== undefined && !selectedFilters.material.includes(p.material)) matchesFilters = false;
+                    if(selectedFilters.type.length > 0 && p.type !== undefined && !selectedFilters.type.includes(p.type)) matchesFilters = false;
+                    if(matchesCategory && matchesQuery && matchesFilters) { count++; const defaultVariant = p.variants ? p.variants[0] : ''; const pName = typeof p.name === 'object' ? (p.name[currentLang] || p.name.en) : p.name; if(grid) grid.insertAdjacentHTML('beforeend', `<div class="product-card"><div class="product-image-container" onclick="openProductPage('${p.id}')"><img src="${p.img}" alt="${pName}"></div><h3 class="product-title">${pName}</h3><p class="product-price">${formatPrice(p.price)}</p><button class="btn-outline" onclick="addToCartFromData('${p.id}', '${pName.replace(/'/g, "\\'")}', ${p.price}, '${p.img}', '${defaultVariant}')">${btnText}</button></div>`); }
+                });
+                document.getElementById('searchResultsCount').innerText = `${count} ${currentLang === 'ar' ? 'نتائج' : 'items'}`;
+                if(count === 0 && grid) { grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 3rem; opacity:0.6;"><h3>${currentLang === 'ar' ? 'لا توجد نتائج مطابقة.' : 'No matches found.'}</h3></div>`; }
+                if(grid) grid.style.opacity = '1';
+            }, 300);
+        }
+
+        // --- 8. CART & CHECKOUT (السلة والدفع) ---
+        let cartStr = getSafeStorage('khatfa_cart_online', '[]'); let cart = []; try { cart = JSON.parse(cartStr); } catch(e) { cart = []; }
+        function openCart() { playNavSound(); document.getElementById('cartDrawer')?.classList.add('active'); document.getElementById('cartOverlay')?.classList.add('active'); }
+        function closeCart() { playNavSound(); document.getElementById('cartDrawer')?.classList.remove('active'); document.getElementById('cartOverlay')?.classList.remove('active'); }
+        document.getElementById('openCartBtn')?.addEventListener('click', openCart); document.getElementById('closeCartBtn')?.addEventListener('click', closeCart); document.getElementById('cartOverlay')?.addEventListener('click', closeCart);
+        window.addToCartFromData = function(id, name, price, img, variant = '') { playActionSound(); const iconBtn = document.getElementById('openCartBtn'); if(iconBtn) { iconBtn.classList.remove('animate-bounce'); void iconBtn.offsetWidth; iconBtn.classList.add('animate-bounce'); } cart.push({ id: id, name: name, price: parseInt(price), img: img, variant: variant }); setSafeStorage('khatfa_cart_online', JSON.stringify(cart)); renderCart(); setTimeout(() => openCart(), 300); };
+        window.removeItem = function(index) { playDeleteSound(); cart.splice(index, 1); setSafeStorage('khatfa_cart_online', JSON.stringify(cart)); renderCart(); };
+        function renderCart() { try { const container = document.getElementById('cartItemsContainer'); container.innerHTML = ''; let total = 0; if (cart.length === 0) { container.innerHTML = `<p class="empty-cart-msg">${i18n[currentLang]?.emptyCart || 'Empty'}</p>`; } else { cart.forEach((item, index) => { total += item.price; const variantHtml = item.variant ? `<div class="cart-item-variant">${item.variant}</div>` : ''; container.insertAdjacentHTML('beforeend', `<div class="cart-item"><img src="${item.img}" alt="${item.name}"><div class="cart-item-details"><div class="cart-item-title">${item.name}</div>${variantHtml}<div class="cart-item-price" style="direction:ltr;">${formatPrice(item.price)}</div></div><button class="remove-item" onclick="removeItem(${index})" aria-label="Remove Item"><i class="fas fa-trash"></i></button></div>`); }); } const badge = document.getElementById('cartBadge'); if(badge) badge.innerText = cart.length; document.getElementById('cartTotalDisplay').innerText = formatPrice(total); } catch(e) { console.error("Cart render error", e); } }
+        window.togglePaymentDetails = function() { playNavSound(); const method = document.querySelector('input[name="payment_method"]:checked')?.value; document.getElementById('creditCardDetails')?.classList.toggle('active', method === 'card'); }
+        window.updateCities = function() { const country = document.getElementById('checkoutCountry').value; const citySelect = document.getElementById('checkoutCity'); if(!citySelect) return; const defaultText = i18n[currentLang]?.selectGov || 'Select Province'; citySelect.innerHTML = `<option value="" disabled selected>${defaultText}</option>`; let options = []; if(country === 'Egypt') { options = ['Cairo | القاهرة', 'Giza | الجيزة', 'Alexandria | الإسكندرية', 'Dakahlia | الدقهلية', 'Red Sea | البحر الأحمر', 'Beheira | البحيرة', 'Fayoum | الفيوم', 'Gharbia | الغربية', 'Ismailia | الإسماعيلية', 'Menofia | المنوفية', 'Minya | المنيا', 'Qaliubiya | القليوبية', 'New Valley | الوادي الجديد', 'Suez | السويس', 'Aswan | أسوان', 'Assiut | أسيوط', 'Beni Suef | بني سويف', 'Port Said | بورسعيد', 'Damietta | دمياط', 'Sharkia | الشرقية', 'South Sinai | جنوب سيناء', 'Kafr Al sheikh | كفر الشيخ', 'Matrouh | مطروح', 'Luxor | الأقصر', 'Qena | قنا', 'North Sinai | شمال سيناء', 'Sohag | سوهاج']; } else if(country === 'Turkey') { options = ['İstanbul', 'Ankara', 'İzmir', 'Bursa', 'Antalya', 'Adana', 'Konya', 'Gaziantep', 'Şanlıurfa', 'Kocaeli', 'Kayseri', 'Diyarbakır', 'Mersin', 'Eskişehir', 'Samsun', 'Trabzon', 'Other | أخرى']; } options.forEach(opt => { citySelect.insertAdjacentHTML('beforeend', `<option value="${opt}">${opt}</option>`); }); }
+        function openCheckoutPage() { closeCart(); document.getElementById('checkoutErrorMsg').style.display = 'none'; document.querySelectorAll('.checkout-form-group input, .checkout-form-group select').forEach(i => i.classList.remove('invalid')); const container = document.getElementById('checkoutItemsContainer'); if(container) container.innerHTML = ''; let subtotal = 0; const shippingBase = 150; cart.forEach(item => { subtotal += item.price; const variantHtml = item.variant ? `<span class="summary-item-variant">${item.variant}</span>` : ''; if(container) container.insertAdjacentHTML('beforeend', `<div class="summary-item"><div class="summary-item-title">${item.name} ${variantHtml}</div><span class="summary-item-price" style="direction:ltr;">${formatPrice(item.price)}</span></div>`); }); document.getElementById('checkoutSubtotal').innerText = formatPrice(subtotal); document.getElementById('checkoutShipping').innerText = formatPrice(shippingBase); document.getElementById('checkoutGrandTotal').innerText = formatPrice(subtotal + shippingBase); const savedName = getSafeStorage('khatfa_user_name', null); if(savedName) document.getElementById('checkoutName').value = savedName; updateCities(); document.getElementById('checkoutOverlay').classList.add('active'); playActionSound(); }
+        document.getElementById('cartCheckoutBtn')?.addEventListener('click', () => { if (cart.length === 0) { alert(currentLang === 'ar' ? "السلة فارغة" : "Empty Cart"); return; } if (checkLoginStatus()) { openCheckoutPage(); } else { closeCart(); openAuthFlow(true); playDeleteSound(); } });
+        document.getElementById('closeCheckoutBtn')?.addEventListener('click', () => { playNavSound(); document.getElementById('checkoutOverlay').classList.remove('active'); });
+
+        // --- 9. AUTH & TELEGRAM (الأمان والإرسال) ---
+        let usersDB = JSON.parse(getSafeStorage('khatfa_users', '[]'));
+        function checkLoginStatus() { const savedName = getSafeStorage('khatfa_user_name', null); const userGreetingText = document.getElementById('userGreetingText'); if (savedName) { if(userGreetingText) {userGreetingText.innerText = `${savedName}`; userGreetingText.style.display = 'inline';} return true; } else { if(userGreetingText) userGreetingText.style.display = 'none'; return false; } }
+        function openAuthFlow(showWarning = false) { document.getElementById('loginErrorMsg').style.display = 'none'; document.getElementById('signUpErrorMsg').style.display = 'none'; document.querySelectorAll('.auth-input').forEach(i => i.classList.remove('invalid')); document.getElementById('authOverlay').classList.add('active'); document.getElementById('signInBox').classList.add('active'); document.getElementById('signUpBox').classList.remove('active'); document.getElementById('authWarningMsg').style.display = showWarning ? 'block' : 'none'; }
+        document.getElementById('userProfileBtn')?.addEventListener('click', () => { playNavSound(); if (checkLoginStatus()) { if(confirm("Log out?")) { removeSafeStorage('khatfa_user_name'); checkLoginStatus(); playDeleteSound(); } } else { openAuthFlow(false); } });
+        function closeAuth() { playNavSound(); document.getElementById('authOverlay').classList.remove('active'); setTimeout(() => { document.getElementById('signInBox').classList.remove('active'); document.getElementById('signUpBox').classList.remove('active'); }, 300); }
+        document.getElementById('closeSignInBtn')?.addEventListener('click', closeAuth); document.getElementById('closeSignUpBtn')?.addEventListener('click', closeAuth); document.getElementById('switchToSignUp')?.addEventListener('click', () => { playNavSound(); document.getElementById('signInBox').classList.remove('active'); document.getElementById('signUpBox').classList.add('active'); });
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        document.getElementById('signInBtn')?.addEventListener('click', () => { const emailInput = document.getElementById('loginEmail'); const passInput = document.getElementById('loginPassword'); const email = emailInput.value.trim(); const pass = passInput.value.trim(); emailInput.classList.remove('invalid'); passInput.classList.remove('invalid'); if(!emailRegex.test(email) || pass.length === 0) { if(!emailRegex.test(email)) emailInput.classList.add('invalid'); if(pass.length === 0) passInput.classList.add('invalid'); playDeleteSound(); document.getElementById('loginErrorMsg').style.display = 'block'; return; } const user = usersDB.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === pass); if(user) { document.getElementById('loginErrorMsg').style.display = 'none'; playSuccessSound(); setSafeStorage('khatfa_user_name', user.name); checkLoginStatus(); closeAuth(); } else { playDeleteSound(); document.getElementById('loginErrorMsg').style.display = 'block'; } });
+        document.getElementById('joinFamilyBtn')?.addEventListener('click', () => { const firstNameInput = document.getElementById('regFirstName'); const emailInput = document.getElementById('regEmail'); const passInput = document.getElementById('regPassword'); const errorMsg = document.getElementById('signUpErrorMsg'); const errorText = document.getElementById('signUpErrorText'); const firstName = firstNameInput.value.trim(); const email = emailInput.value.trim(); const pass = passInput.value; firstNameInput.classList.remove('invalid'); emailInput.classList.remove('invalid'); passInput.classList.remove('invalid'); errorMsg.style.display = 'none'; let hasError = false; if(!firstName) { firstNameInput.classList.add('invalid'); hasError = true; } if(!emailRegex.test(email)) { emailInput.classList.add('invalid'); hasError = true; } if(pass.length < 6) { passInput.classList.add('invalid'); hasError = true; } if(hasError) { errorText.innerText = pass.length > 0 && pass.length < 6 ? "Password must be at least 6 characters." : "Please fill in all fields correctly."; errorMsg.style.display = 'block'; playDeleteSound(); return; } if(usersDB.find(u => u.email.toLowerCase() === email.toLowerCase())) { errorText.innerText = "This email is already registered."; emailInput.classList.add('invalid'); errorMsg.style.display = 'block'; playDeleteSound(); return; } usersDB.push({name: firstName, email: email, password: pass}); setSafeStorage('khatfa_users', JSON.stringify(usersDB)); playSuccessSound(); setSafeStorage('khatfa_user_name', firstName); checkLoginStatus(); closeAuth(); if(document.getElementById('authWarningMsg') && document.getElementById('authWarningMsg').style.display === 'block') setTimeout(openCheckoutPage, 500); });
+
+        function sendTelegramNotification(orderData, cartItems, totalAmount) {
+            const botToken = '8493500769:AAEi88d0GeF1Qhl1s6qJiZaL3P199GmBl_E'; const chatIds = ['786706588', '5988741119'];
+            let message = `🔔 *طلب جديد من KHATFA!* 🔔\n\n👤 *العميل:* ${orderData.name}\n📱 *الموبايل:* ${orderData.phone}\n📍 *الدولة:* ${orderData.country}\n🏢 *المحافظة:* ${orderData.city}\n🏠 *العنوان:* ${orderData.street}\n💳 *طريقة الدفع:* ${orderData.paymentMethod === 'cod' ? 'الدفع عند الاستلام' : 'بطاقة ائتمان'}\n💰 *الإجمالي:* ${totalAmount}\n\n🛒 *المنتجات:*\n`;
+            cartItems.forEach(item => { message += `▪️ ${item.name} ${item.variant ? '('+item.variant+')' : ''}\n`; });
+            chatIds.forEach(id => { fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: id, text: message, parse_mode: 'Markdown' }) }).catch(e => console.error(e)); });
+        }
+
+        document.getElementById('placeOrderBtn')?.addEventListener('click', () => {
+            const inputs = { name: document.getElementById('checkoutName'), street: document.getElementById('checkoutStreet'), country: document.getElementById('checkoutCountry'), city: document.getElementById('checkoutCity'), phone: document.getElementById('checkoutPhone') };
+            let hasError = false; Object.values(inputs).forEach(input => { if(!input) return; input.classList.remove('invalid'); if(!input.value || !input.value.trim()) { input.classList.add('invalid'); hasError = true; } });
+            if (inputs.country && inputs.phone && inputs.country.value && inputs.phone.value) { const phoneVal = inputs.phone.value.replace(/\s+/g, ''); const isEgypt = /^(\+20|0)?1[0125]\d{8}$/.test(phoneVal); const isTurkey = /^(\+90|0)?5\d{9}$/.test(phoneVal); if (inputs.country.value === 'Egypt' && !isEgypt) { inputs.phone.classList.add('invalid'); hasError = true; } else if (inputs.country.value === 'Turkey' && !isTurkey) { inputs.phone.classList.add('invalid'); hasError = true; } }
+            if (hasError) { playDeleteSound(); document.getElementById('checkoutErrorText').innerText = currentLang === 'ar' ? "يرجى اختيار الدولة والمحافظة وكتابة رقم الهاتف بشكل صحيح." : "Please select Country, Province, and enter a valid Phone number."; document.getElementById('checkoutErrorMsg').style.display = 'block'; document.getElementById('checkoutOverlay')?.scrollTo(0,0); return; }
+            const paymentMethod = document.querySelector('input[name="payment_method"]:checked')?.value || 'cod';
+            if(paymentMethod === 'card') {
+                const ccInputs = { name: document.getElementById('ccName'), num: document.getElementById('ccNumber'), exp: document.getElementById('ccExpiry'), cvv: document.getElementById('ccCvv') };
+                Object.values(ccInputs).forEach(input => { input.classList.remove('invalid'); if(!input.value.trim()) { input.classList.add('invalid'); hasError = true; } });
+                if(ccInputs.num.value.replace(/\s/g, '').length < 15) { ccInputs.num.classList.add('invalid'); hasError = true; } if(!/^(0[1-9]|1[0-2])\/?([0-9]{2})$/.test(ccInputs.exp.value)) { ccInputs.exp.classList.add('invalid'); hasError = true; } if(ccInputs.cvv.value.length < 3) { ccInputs.cvv.classList.add('invalid'); hasError = true; }
+                if(hasError) { playDeleteSound(); document.getElementById('checkoutErrorText').innerText = currentLang === 'ar' ? "يرجى ملء بيانات البطاقة بشكل صحيح." : "Please fill out all Credit Card details correctly."; document.getElementById('checkoutErrorMsg').style.display = 'block'; document.getElementById('checkoutOverlay')?.scrollTo(0,0); return; }
+            }
+            const orderData = { name: inputs.name.value.trim(), phone: inputs.phone.value.trim(), street: inputs.street.value.trim(), country: inputs.country.value, city: inputs.city.value, paymentMethod: paymentMethod };
+            const finalTotal = document.getElementById('checkoutGrandTotal').innerText;
+            sendTelegramNotification(orderData, cart, finalTotal);
+            document.getElementById('generatedOrderId').innerText = "#KH-" + Math.floor(10000 + Math.random() * 90000); document.getElementById('checkoutErrorMsg').style.display = 'none'; playSuccessSound(); cart = []; setSafeStorage('khatfa_cart_online', JSON.stringify(cart)); renderCart(); document.getElementById('checkoutOverlay').classList.remove('active'); switchPage('page-followup', 'theme-portal');
+        });
+
+        // --- 10. KICKSTART ---
+        window.applySettings(); checkLoginStatus(); renderCart();
+    </script>
+</body>
+</html>
